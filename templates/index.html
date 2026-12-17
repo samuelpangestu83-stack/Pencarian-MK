@@ -1,12 +1,85 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pencarian Mata Kuliah dari RPS</title>
-<style>body{font-family:sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem}
-.r{border-bottom:1px solid #ddd;padding:.7rem 0}.s{color:#666;font-size:.85rem}</style></head><body>
-<h2>Pencarian Mata Kuliah (RPS Prodi STI UNJ)</h2>
-<form><input name="q" value="{{ q }}" size="45" placeholder="mis. ingin belajar data engineering">
-<select name="model">{% for k,m in models.items() %}<option value="{{k}}" {{ 'selected' if k==key }}>{{ m.name }}</option>{% endfor %}</select>
-<button>Cari</button></form>
-{% for r in results %}<div class="r"><b>{{ r.nama }}</b> <span class="s">skor {{ r.skor }} · {{ r.sumber }}</span>
-<div>{{ r.deskripsi }}...</div></div>{% endfor %}
-{% if q and not results %}<p>Tidak ada hasil.</p>{% endif %}
-</body></html>
+<style>
+:root{--dark:#0f2e2e;--teal:#15524f;--mint:#a8d8c4;--bg:#e9f1ee;--accent:#e4572e;--muted:#5e7470}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
+header{background:radial-gradient(circle at 90% 0,#2a8a80 0,var(--teal) 18%,var(--dark) 55%);color:#fff;padding:3.5rem 1rem 5rem;text-align:center}
+.tag{color:var(--mint);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.25;margin:.6rem 0}
+header p{color:#d5e5df;max-width:520px;margin:auto}
+main{max-width:780px;margin:-2.5rem auto 0;padding:0 1rem 3rem}
+.panel{background:#fff;border-radius:18px;padding:1.1rem;box-shadow:0 12px 32px rgba(15,46,46,.14)}
+form{display:flex;flex-wrap:wrap;gap:.6rem}
+input,select,button{font:inherit;border-radius:11px;padding:.75rem 1rem;border:1.5px solid #d5e5df}
+input{flex:1 1 260px;min-width:0}
+select{background:#fff;color:var(--dark)}
+button{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;cursor:pointer;transition:.2s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}
+.chips a{font-size:.78rem;text-decoration:none;color:var(--teal);background:var(--bg);padding:.3rem .8rem;border-radius:99px}
+.chips a:hover{background:var(--mint)}
+.info{margin:1.6rem 0 .8rem;color:var(--muted);font-size:.9rem}
+.card{display:flex;gap:1rem;background:#fff;border-radius:16px;padding:1.2rem;margin-bottom:.8rem;box-shadow:0 3px 12px rgba(15,46,46,.06);transition:.2s;animation:up .35s ease both}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,46,46,.12)}
+.rank{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--dark);color:#fff;font-weight:700}
+.card:first-of-type .rank{background:var(--accent)}
+.body{min-width:0;flex:1}
+.top{display:flex;justify-content:space-between;align-items:start;gap:.8rem}
+h3{font-size:1.05rem}
+.score{flex:none;background:var(--mint);font-size:.76rem;font-weight:600;padding:.2rem .65rem;border-radius:99px}
+.desc{font-size:.9rem;margin:.4rem 0 .6rem}
+.src{font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
+.empty{text-align:center;background:#fff;border-radius:16px;padding:2.2rem 1rem;margin-top:1.5rem;color:var(--muted)}
+.empty b{display:block;color:var(--dark);font-size:1.1rem}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:0 1rem 2rem}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag"></div>
+  <h1>Pencarian Mata Kuliah dari RPS</h1>
+  <p>Ceritakan apa yang ingin dipelajari.</p>
+</header>
+<main>
+  <div class="panel">
+    <form>
+      <input name="q" value="{{ q }}" placeholder="mis. ingin belajar data engineering" aria-label="Kueri pencarian" required>
+      <select name="model" aria-label="Model pemeringkatan">
+        {% for k,m in models.items() %}<option value="{{ k }}" {{ 'selected' if k==key }}>{{ m.name }}</option>{% endfor %}
+      </select>
+      <button type="submit">Cari</button>
+    </form>
+    <div class="chips">
+      {% for c in ['merancang tabel database', 'memperbaiki gambar buram', 'aplikasi dalam kontainer', 'menyelidiki bukti digital'] %}
+      <a href="?q={{ c|urlencode }}&model={{ key|urlencode }}">{{ c }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if results %}<p class="info">{{ results|length }} mata kuliah ditampilkan untuk “<b>{{ q }}</b>”</p>{% endif %}
+  {% for r in results %}
+  <article class="card">
+    <div class="rank">{{ loop.index }}</div>
+    <div class="body">
+      <div class="top"><h3>{{ r.nama }}</h3><span class="score">skor {{ r.skor }}</span></div>
+      <p class="desc">{% if r.deskripsi %}{{ r.deskripsi }}...{% else %}<i>Deskripsi belum tersedia.</i>{% endif %}</p>
+      <div class="src">📄 {{ r.sumber }}</div>
+    </div>
+  </article>
+  {% endfor %}
+
+  {% if q and not results %}
+  <div class="empty"><b>Tidak ada hasil</b>Coba kata kunci lain atau periksa ejaannya.</div>
+  {% endif %}
+</main>
+<footer>Kelompok 5 • Sistem Pencarian Mata Kuliah Berbasis RPS</footer>
+</body>
+</html>

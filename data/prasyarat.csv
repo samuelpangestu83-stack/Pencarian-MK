@@ -1,0 +1,45 @@
+mk,prasyarat,jenis,sumber
+Data Mining,Basis Data,resmi (RPS),"RPS Data Mining, field Pra-Syarat"
+Pengolahan Citra,Basis Data,resmi (RPS),"RPS Pengolahan Citra, field Pra-Syarat: ""Konsep Basis Data"""
+Data dan Analisis (Data Science & Analytics),Data Mining,resmi (RPS),"RPS Data Science dan Analytics, field Pra-Syarat"
+Data dan Analisis (Data Science & Analytics),Statistika,resmi (RPS),"RPS Data Science dan Analytics, field Pra-Syarat: ""Statistik"""
+Data dan Analisis (Data Science & Analytics),Rekayasa Perangkat Lunak,resmi (RPS),"RPS Data Science dan Analytics, field Pra-Syarat: ""RPL"""
+Proyek Aplikasi Perangkat Bergerak,Pemrograman Aplikasi Bergerak,resmi (RPS),"RPS Proyek Aplikasi Perangkat Bergerak, field Pra-syarat: ""Pemrograman Mobile"""
+Pemrograman Web,Dasar Pemrograman,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 3
+Rekayasa Perangkat Lunak,Dasar Pemrograman,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 3
+Data Raya & Pemrograman,Dasar Pemrograman,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 3
+Data Raya & Pemrograman,Basis Data,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 3
+Interaksi Manusia & Komputer,Antar Muka & Visualisasi,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 3
+Infrastruktur Jaringan Komputer,Arsitektur Komunikasi Data,disarankan (urutan semester),kurikulum STI 2024/2025: semester 1 -> 3
+Dasar Sistem Terbenam,Dasar Sistem & Teknologi Informasi,disarankan (urutan semester),kurikulum STI 2024/2025: semester 1 -> 3
+Pemrograman Basis Data,Basis Data,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 4
+Pemrograman Aplikasi Bergerak,Pemrograman Web,disarankan (urutan semester),kurikulum STI 2024/2025: semester 3 -> 4
+Pemrograman Jaringan,Infrastruktur Jaringan Komputer,disarankan (urutan semester),kurikulum STI 2024/2025: semester 3 -> 4
+Perancangan Jaringan Mandiri,Infrastruktur Jaringan Komputer,disarankan (urutan semester),kurikulum STI 2024/2025: semester 3 -> 4
+Kecerdasan Buatan,Struktur Data & Algoritma,disarankan (urutan semester),kurikulum STI 2024/2025: semester 1 -> 4
+Manajemen Proyek STI,Rekayasa Perangkat Lunak,disarankan (urutan semester),kurikulum STI 2024/2025: semester 3 -> 4
+Metodologi Penelitian,Statistika,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 4
+Integrasi Jaringan Mandiri/Mobile,Perancangan Jaringan Mandiri,disarankan (urutan semester),kurikulum STI 2024/2025: semester 4 -> 5
+Komputasi Awan,Infrastruktur Jaringan Komputer,disarankan (urutan semester),kurikulum STI 2024/2025: semester 3 -> 5
+Forensik TI,Infrastruktur Jaringan Komputer,disarankan (urutan semester),kurikulum STI 2024/2025: semester 3 -> 5
+Pembelajaran Mesin,Kecerdasan Buatan,disarankan (urutan semester),kurikulum STI 2024/2025: semester 4 -> 5
+Pembelajaran Mesin,Statistika,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 5
+Data Mining,Statistika,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 5
+Temu Kembali Informasi,Struktur Data & Algoritma,disarankan (urutan semester),kurikulum STI 2024/2025: semester 1 -> 5
+Temu Kembali Informasi,Basis Data,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 5
+Pengolahan Citra,Dasar Pemrograman,disarankan (urutan semester),kurikulum STI 2024/2025: semester 2 -> 5
+Komputer Visi,Pengolahan Citra,disarankan (urutan semester),kurikulum STI 2024/2025: semester 5 -> 6
+Komputer Visi,Pembelajaran Mesin,disarankan (urutan semester),kurikulum STI 2024/2025: semester 5 -> 6
+Keamanan Siber,Forensik TI,disarankan (urutan semester),kurikulum STI 2024/2025: semester 5 -> 6
+Keamanan Siber,Infrastruktur Jaringan Komputer,disarankan (urutan semester),kurikulum STI 2024/2025: semester 3 -> 6
+Jaringan Komputer Awan,Komputasi Awan,disarankan (urutan semester),kurikulum STI 2024/2025: semester 5 -> 6
+Perancangan Sistem Terbenam Mobile,Dasar Sistem Terbenam,disarankan (urutan semester),kurikulum STI 2024/2025: semester 3 -> 6
+Seminar Proposal Skripsi,Metodologi Penelitian,disarankan (urutan semester),kurikulum STI 2024/2025: semester 4 -> 6
+Perancangan Arsitektur IoT,Perancangan Sistem Terbenam Mobile,disarankan (urutan semester),kurikulum STI 2024/2025: semester 6 -> 7
+Proyek Data dan Analisis,Data dan Analisis (Data Science & Analytics),disarankan (urutan semester),kurikulum STI 2024/2025: semester 6 -> 7
+Proyek Interaksi Manusia Komputer,Interaksi Manusia & Komputer,disarankan (urutan semester),kurikulum STI 2024/2025: semester 3 -> 7
+Proyek Jaringan Komputer,Perancangan Jaringan Mandiri,disarankan (urutan semester),kurikulum STI 2024/2025: semester 4 -> 7
+Proyek Jaringan Komputer,Pemrograman Jaringan,disarankan (urutan semester),kurikulum STI 2024/2025: semester 4 -> 7
+Technopreneurship & Inovasi,Manajemen Proyek STI,disarankan (urutan semester),kurikulum STI 2024/2025: semester 4 -> 7
+Implementasi Sistem IoT,Perancangan Arsitektur IoT,disarankan (urutan semester),kurikulum STI 2024/2025: semester 7 -> 8
+Skripsi,Seminar Proposal Skripsi,disarankan (urutan semester),kurikulum STI 2024/2025: semester 6 -> 8

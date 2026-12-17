@@ -1,85 +1,125 @@
-<!doctype html>
-<html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pencarian Mata Kuliah dari RPS</title>
-<style>
-:root{--dark:#0f2e2e;--teal:#15524f;--mint:#a8d8c4;--bg:#e9f1ee;--accent:#e4572e;--muted:#5e7470}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Poppins,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--dark);line-height:1.6}
-header{background:radial-gradient(circle at 90% 0,#2a8a80 0,var(--teal) 18%,var(--dark) 55%);color:#fff;padding:3.5rem 1rem 5rem;text-align:center}
-.tag{color:var(--mint);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.25;margin:.6rem 0}
-header p{color:#d5e5df;max-width:520px;margin:auto}
-main{max-width:780px;margin:-2.5rem auto 0;padding:0 1rem 3rem}
-.panel{background:#fff;border-radius:18px;padding:1.1rem;box-shadow:0 12px 32px rgba(15,46,46,.14)}
-form{display:flex;flex-wrap:wrap;gap:.6rem}
-input,select,button{font:inherit;border-radius:11px;padding:.75rem 1rem;border:1.5px solid #d5e5df}
-input{flex:1 1 260px;min-width:0}
-select{background:#fff;color:var(--dark)}
-button{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;cursor:pointer;transition:.2s}
-button:hover{filter:brightness(1.08);transform:translateY(-1px)}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:1px}
-.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem}
-.chips a{font-size:.78rem;text-decoration:none;color:var(--teal);background:var(--bg);padding:.3rem .8rem;border-radius:99px}
-.chips a:hover{background:var(--mint)}
-.info{margin:1.6rem 0 .8rem;color:var(--muted);font-size:.9rem}
-.card{display:flex;gap:1rem;background:#fff;border-radius:16px;padding:1.2rem;margin-bottom:.8rem;box-shadow:0 3px 12px rgba(15,46,46,.06);transition:.2s;animation:up .35s ease both}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,46,46,.12)}
-.rank{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--dark);color:#fff;font-weight:700}
-.card:first-of-type .rank{background:var(--accent)}
-.body{min-width:0;flex:1}
-.top{display:flex;justify-content:space-between;align-items:start;gap:.8rem}
-h3{font-size:1.05rem}
-.score{flex:none;background:var(--mint);font-size:.76rem;font-weight:600;padding:.2rem .65rem;border-radius:99px}
-.desc{font-size:.9rem;margin:.4rem 0 .6rem}
-.src{font-size:.76rem;color:var(--muted);overflow-wrap:anywhere}
-.empty{text-align:center;background:#fff;border-radius:16px;padding:2.2rem 1rem;margin-top:1.5rem;color:var(--muted)}
-.empty b{display:block;color:var(--dark);font-size:1.1rem}
-footer{text-align:center;color:var(--muted);font-size:.78rem;padding:0 1rem 2rem}
-@keyframes up{from{opacity:0;transform:translateY(8px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<header>
-  <div class="tag"></div>
-  <h1>Pencarian Mata Kuliah dari RPS</h1>
-  <p>Ceritakan apa yang ingin dipelajari.</p>
-</header>
-<main>
-  <div class="panel">
-    <form>
-      <input name="q" value="{{ q }}" placeholder="mis. ingin belajar data engineering" aria-label="Kueri pencarian" required>
-      <select name="model" aria-label="Model pemeringkatan">
-        {% for k,m in models.items() %}<option value="{{ k }}" {{ 'selected' if k==key }}>{{ m.name }}</option>{% endfor %}
-      </select>
-      <button type="submit">Cari</button>
-    </form>
-    <div class="chips">
-      {% for c in ['merancang tabel database', 'memperbaiki gambar buram', 'aplikasi dalam kontainer', 'menyelidiki bukti digital'] %}
-      <a href="?q={{ c|urlencode }}&model={{ key|urlencode }}">{{ c }}</a>
-      {% endfor %}
+{% extends "base.html" %}
+{% block title %}{% if q %}{{ q }} - {% endif %}Cari Mata Kuliah STI{% endblock %}
+
+{% macro badges(d) -%}
+<div class="meta">
+  {% if d.semester %}<span class="badge">Semester {{ d.semester }}</span>{% endif %}
+  {% if d.sks %}<span class="badge">{{ d.sks }} SKS</span>{% endif %}
+  {% if d.kategori == 'mku' %}<span class="badge mku">MKU</span>
+  {% elif d.kategori == 'pilihan' %}<span class="badge">Pilihan</span>
+  {% else %}<span class="badge">Prodi</span>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro card(r, i, res, m, compact=false) -%}
+{% set d = r.doc %}
+<li class="card">
+  <span class="rank" aria-hidden="true">{{ i }}</span>
+  <div>
+    <h3><a href="{{ url_for('detail', doc_id=r.id, q=q) }}">{{ d.nama }}</a></h3>
+    <div class="score" title="Skor dinormalisasi terhadap hasil teratas (0-1). Skor asli {{ models[m] }}: {{ '%.3f'|format(r.skor) }}">
+      <meter class="bar" min="0" max="1" value="{{ '%.3f'|format(r.skor_norm) }}" aria-hidden="true"></meter>
+      skor {{ '%.2f'|format(r.skor_norm) }} <span>({{ models[m] }} {{ '%.3f'|format(r.skor) }})</span>
+    </div>
+    {{ badges(d) }}
+    {% if d.deskripsi %}<p class="desc">{{ snippet(d.deskripsi, 160 if compact else 240)|hl(res.terms) }}</p>
+    {% else %}<p class="desc note">Deskripsi belum ada di RPS.</p>{% endif %}
+    {% if r.cpmk_cocok %}
+    <div class="cpmk"><strong>CPMK yang cocok</strong>
+      <ul>{% for c in r.cpmk_cocok[:1 if compact else 2] %}<li>{{ snippet(c, 200)|hl(res.terms) }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    <div class="actions">
+      <a href="{{ url_for('detail', doc_id=r.id, q=q) }}#urutan">Urutan belajar</a>
+      <a href="{{ url_for('detail', doc_id=r.id, q=q) }}#serupa">Mata kuliah serupa</a>
     </div>
   </div>
+</li>
+{%- endmacro %}
 
-  {% if results %}<p class="info">{{ results|length }} mata kuliah ditampilkan untuk “<b>{{ q }}</b>”</p>{% endif %}
-  {% for r in results %}
-  <article class="card">
-    <div class="rank">{{ loop.index }}</div>
-    <div class="body">
-      <div class="top"><h3>{{ r.nama }}</h3><span class="score">skor {{ r.skor }}</span></div>
-      <p class="desc">{% if r.deskripsi %}{{ r.deskripsi }}...{% else %}<i>Deskripsi belum tersedia.</i>{% endif %}</p>
-      <div class="src">📄 {{ r.sumber }}</div>
+{% macro blocks(res, m, compact=false) -%}
+{% set prodi_block %}
+  <section class="block" aria-labelledby="prodi-{{ m }}">
+    <h2 id="prodi-{{ m }}">Mata kuliah prodi</h2>
+    {% if res.prodi %}
+    <ol class="results">{% for r in res.prodi %}{{ card(r, loop.index, res, m, compact) }}{% endfor %}</ol>
+    {% else %}<p class="sub">Tidak ada mata kuliah prodi yang cocok.</p>{% endif %}
+  </section>
+{% endset %}
+{% set mku_block %}
+  {% if res.mku %}
+  <section class="block" aria-labelledby="mku-{{ m }}">
+    <h2 id="mku-{{ m }}">Mata kuliah umum (MKU)</h2>
+    <p class="sub">MKU wajib untuk semua prodi, ditampilkan terpisah.</p>
+    <ol class="results">{% for r in res.mku %}{{ card(r, loop.index, res, m, compact) }}{% endfor %}</ol>
+  </section>
+  {% endif %}
+{% endset %}
+{% if res.mku_first %}{{ mku_block }}{{ prodi_block }}{% else %}{{ prodi_block }}{{ mku_block }}{% endif %}
+{%- endmacro %}
+
+{% block body %}
+<header class="top">
+  <div class="wrap {{ 'wide' if model == 'both' }}">
+    <a class="brand" href="{{ url_for('home') }}">Cari Mata Kuliah STI</a>
+    <p>Tulis apa yang ingin kamu pelajari. Sistem mencarinya di deskripsi, CPMK, dan pokok bahasan RPS.</p>
+    <form action="{{ url_for('home') }}" method="get" role="search">
+      <div class="searchbar">
+        <input id="q" name="q" type="search" value="{{ q }}" placeholder="mis. pengen bisa bikin aplikasi android"
+               aria-label="Apa yang ingin kamu pelajari?" autocomplete="off" {% if not q %}autofocus{% endif %}>
+        <button class="btn" type="submit">Cari</button>
+      </div>
+      <div class="options">
+        <fieldset>
+          <legend>Model</legend>
+          {% for k, label in models.items() %}
+          <label class="opt"><input type="radio" name="model" value="{{ k }}" {{ 'checked' if k == model }}><span>{{ label }}</span></label>
+          {% endfor %}
+        </fieldset>
+        <fieldset>
+          <legend>Cari di</legend>
+          {% for k, label in field_labels.items() %}
+          <label class="opt"><input type="checkbox" name="f" value="{{ k }}" {{ 'checked' if k in fields }}><span>{{ label }}</span></label>
+          {% endfor %}
+        </fieldset>
+      </div>
+    </form>
+  </div>
+</header>
+
+<main class="wrap {{ 'wide' if model == 'both' }}">
+  {% if not q %}
+  <div class="examples">
+    <h2>Coba salah satu:</h2>
+    <ul>{% for e in examples %}<li><a href="{{ url_for('home', q=e, model=model) }}">{{ e }}</a></li>{% endfor %}</ul>
+  </div>
+  {% else %}
+    {% if first.corrected %}
+    <p class="notice">Menampilkan hasil untuk <b>{{ first.corrected }}</b>.
+      <a href="{{ url_for('home', q=q, model=model, f=fields, asli=1) }}">Cari persis "{{ q }}"</a></p>
+    {% elif not use_typo %}
+    <p class="notice">Mencari persis seperti yang diketik, tanpa koreksi ejaan.</p>
+    {% endif %}
+
+    {% if not first.prodi and not first.mku %}
+    <div class="empty">
+      <h2>Belum ada mata kuliah yang cocok dengan "{{ q }}"</h2>
+      <p>Beberapa hal yang bisa dicoba:</p>
+      <ul>
+        <li>Pakai kata yang lebih umum, misalnya "jaringan" alih-alih nama alat tertentu.</li>
+        {% if fields|length < 4 %}<li><a href="{{ url_for('home', q=q, model=model) }}">Cari di semua field</a>, sekarang hanya di {{ fields|map('replace','_',' ')|join(', ') }}.</li>{% endif %}
+        <li>Coba contoh: {% for e in examples[:3] %}<a href="{{ url_for('home', q=e, model=model) }}">{{ e }}</a>{{ ', ' if not loop.last }}{% endfor %}.</li>
+      </ul>
     </div>
-  </article>
-  {% endfor %}
-
-  {% if q and not results %}
-  <div class="empty"><b>Tidak ada hasil</b>Coba kata kunci lain atau periksa ejaannya.</div>
+    {% elif model == 'both' %}
+    <div class="compare">
+      {% for m, res in results.items() %}
+      <section aria-label="Hasil {{ models[m] }}"><h2>{{ models[m] }}</h2>{{ blocks(res, m, true) }}</section>
+      {% endfor %}
+    </div>
+    {% else %}
+      {% for m, res in results.items() %}{{ blocks(res, m) }}{% endfor %}
+    {% endif %}
   {% endif %}
 </main>
-<footer>Kelompok 5 • Sistem Pencarian Mata Kuliah Berbasis RPS</footer>
-</body>
-</html>
+{% endblock %}

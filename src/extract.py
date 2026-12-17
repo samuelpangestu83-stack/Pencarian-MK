@@ -2,13 +2,18 @@
 
 Field per dokumen: id, nama, deskripsi, cpmk, pokok_bahasan, full_text, sumber.
 Format RPS tiap dosen beda-beda, jadi ekstraksi memakai heuristik regex + fallback.
+
+Satu perintah untuk membangun ulang data: python -m src.extract
+Hasil mentah ditulis ke courses_extracted.json, lalu src/build_data.py menerapkan
+koreksi manual (data/manual_overrides.json), menggabung duplikat, dan menambah
+info kurikulum -> courses.json. Koreksi manual tidak hilang saat ekstraksi diulang.
 """
-import json, re, shutil, subprocess
+import json, re, shutil, subprocess, sys
 from pathlib import Path
 from difflib import SequenceMatcher
 
 RAW = Path(__file__).resolve().parent.parent / "data" / "raw"
-OUT = Path(__file__).resolve().parent.parent / "data" / "processed" / "courses.json"
+OUT = Path(__file__).resolve().parent.parent / "data" / "processed" / "courses_extracted.json"
 
 def pdf_text(path):
     if shutil.which("pdftotext"):
@@ -90,7 +95,8 @@ def dedup(docs):
     print(f"dedup: {len(docs)} -> {len(out)} dokumen")
     return out
 
-def main():
+def main(out=OUT, final=None):
+    from .build_data import build, OUT as FINAL
     docs = []
     for p in sorted(RAW.glob("*.pdf")):
         if p.stat().st_size < 1000:
@@ -110,9 +116,12 @@ def main():
             "sumber": p.name,
         })
     docs = dedup(docs)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(docs, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(docs)} dokumen -> {OUT}")
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(docs, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(docs)} dokumen mentah -> {out}")
+    build(out, final or FINAL)
 
 if __name__ == "__main__":
-    main()
+    # Opsional: python -m src.extract <mentah.json> <akhir.json> (untuk uji tanpa menimpa data)
+    main(*sys.argv[1:3])

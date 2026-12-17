@@ -14,5 +14,34 @@
   "deskripsi": "Mata kuliah ini dirancang agar mahasiswa dapat memiliki pemahaman tentang spesialisasi keamanan siber, evaluasi keamanan siber, mengamankan sistem informasi, eksploitasi keamanan sistem, cyber law, keamanan sistem wireless, manajemen keamanan informasi serta metode hacking dan security. Materi yang dibahas antara lain teknik internet aman, berbagai jenis malware dan serangannya, karakteristik dan taktik kejahatan siber, langkah-langkah untuk mengurangi serangan, dan peluang karir di bidang keamanan siber.",
   "sumber_deskripsi": "pedoman",
   "_sumber": "Pedoman Akademik FT UNJ 2024/2025, deskripsi mata kuliah Prodi STI (halaman cetak 293, halaman PDF 309)"
+ },
+ "Perancangan Sistem Terbenam": {
+  "deskripsi": "Mata kuliah ini merupakan lanjutan dari Mata Kuliah Dasar Sistem Terbenam yang memperdalam aplikasi sistem terbenam pada aspek mobile devices (telepon genggam, MP3player, dsb). Mata kuliah ini ditujukan untuk memberikan bekal untuk perancangan sistem tertanam pada mobile devices, terutama dari aspek kemampuan menghasilkan software yang andal.",
+  "sumber_deskripsi": "pedoman",
+  "cpmk": "",
+  "_alasan": "Deskripsi RPS hanya berisi 'MK'. CPMK di PDF RPS ini identik dengan CPMK Kecerdasan Buatan (salinan template), bukan CPMK mata kuliah ini, sehingga dikosongkan. Pokok bahasan (bahan kajian) juga salinan RPS Kecerdasan Buatan, ikut dikosongkan.",
+  "_sumber": "Pedoman Akademik FT UNJ 2024/2025, deskripsi mata kuliah Prodi STI (halaman PDF 298-310)",
+  "pokok_bahasan": ""
+ },
+ "Implementasi Sistem Iot": {
+  "cpmk": "",
+  "_alasan": "CPMK di PDF RPS ini identik dengan CPMK Kecerdasan Buatan (salinan template), bukan CPMK mata kuliah ini, sehingga dikosongkan. Deskripsi tidak ada di RPS maupun pedoman. Pokok bahasan (bahan kajian) juga salinan RPS Kecerdasan Buatan, ikut dikosongkan.",
+  "pokok_bahasan": ""
+ },
+ "Komputer Visi": {
+  "deskripsi": "Mata kuliah ini mempelajari mengenai dasar-dasar computer vision, radiometri, geometri pencitraan (translasi dan scaling, rotasi geometric, transformasi prespektif, model camera, kalibrasi kamera, perbaikan parameter kamera, transformasi hough, piramida, medixal axis transform, movarec’s interest operator), deteksi tepi (langkah deteksi tepi, klasifikasi deteksi tepi, deteksi tepi dengan laplacian), segmentasi region (histogram dan threshold, algoritma konektivitas komponen, seed segmentasi, region growing), image motion (optical flow, metode lucas dan kanade (L-K) untuk image motion, metode tomasi untuk image motion), stereo dan shape bayangan (stereo, shape from shading, fotometrik stereo), tracking image (teknik optical flow, teknik local feature), reduksi image (Principal Component Analysis (PCA), Linier Discriminant Analysis (LDA), Fisher Discriminant Analysis (FDA)), aplikasi computer vision (vision based control, face recognition, fingerprint recognition, object tracking)",
+  "sumber_deskripsi": "pedoman",
+  "_alasan": "Deskripsi RPS hanya berisi 'MK'.",
+  "_sumber": "Pedoman Akademik FT UNJ 2024/2025, deskripsi mata kuliah Prodi STI (halaman PDF 298-310)"
+ },
+ "Data Mining": {
+  "deskripsi": "Mata kuliah ini menyediakan metode dan alat untuk memanfaatkan data melalui penemuan pola pengetahuan tersembunyi, menarik, dan berguna dari data. Topik meliputi konsep mining data dasar, data preprocessing, klasifikasi, clustering, asosiasi, pola urutan, aplikasi matematika untuk data mining, aplikasi data mining: web mining, data mining spasial dan sebagainya. Metode ceramah meliputi tutorial dan diskusi kelas. Selain itu, mahasiswa akan berlatih pada sebuah proyek dalam bentuk pemecahan masalah dengan alat yang ada di data mining. Proyek ini akan diselesaikan dalam kelompok.",
+  "sumber_deskripsi": "pedoman",
+  "_alasan": "Deskripsi hasil ekstraksi salah ambil (isinya metode pembelajaran offline/online).",
+  "_sumber": "Pedoman Akademik FT UNJ 2024/2025, deskripsi mata kuliah Prodi STI (halaman PDF 298-310)"
+ },
+ "Statistika": {
+  "cpmk": "CPMK-1 Mahasiswa memahami konsep dasar statistika ; CPMK-2 Mahasiswa memahami representasi data ; CPMK-3 Mahasiswa melakukan pengolahan data ; CPMK-4 Mahasiswa menentukan penyebaran data dan kemiringan diagram ; CPMK-5 Mahasiswa melakukan transformasi data ; CPMK-6 Mahasiswa mengimplementasikan statitika pada suatu kasus",
+  "_alasan": "Sub-CPMK di RPS Statistika berisi materi Kecerdasan Buatan (agen cerdas, logika fuzzy, algoritma genetika); hanya CPMK-1 s.d. CPMK-6 milik Statistika yang disimpan."
  }
 }

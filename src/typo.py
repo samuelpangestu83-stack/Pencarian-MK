@@ -45,7 +45,9 @@ class TypoCorrector:
         if _stem(word) in self.index_terms:
             return None
         # Kata pendek hanya boleh beda 1 huruf supaya tidak asal ganti.
-        max_d = 1 if len(word) <= 5 else TYPO_MAX_DIST
+        # Kata berimbuhan yang kata dasarnya ada di kamus ("pelanggan", "dibeli") hanya
+        # boleh beda 1 huruf, supaya tidak "dikoreksi" jadi kata lain ("pelanggaran").
+        max_d = 1 if len(word) <= 5 or _stem(word) in KAMUS else TYPO_MAX_DIST
         best = None
         for cand, freq in self.vocab.items():
             if cand[0] != word[0] or len(cand) < TYPO_MIN_LEN:

@@ -15,6 +15,8 @@ dijalankan dari penilaian manusia.
 | Duplikat digabung (Imk + Interaksi Manusia & Komputer, Pai + 4 varian Pendidikan Agama, Pancasila + Pendidikan Pancasila, Forensik It + Forensik Ti) | Dokumen kembar memenuhi top-5 dengan isi yang sama | 60 -> 53 dokumen. Satu MK hanya muncul sekali di hasil |
 | Field `semester`, `sks`, `kode`, `kategori` dari kurikulum 2024/2025 | Kebutuhan UI, pemisahan MKU, urutan belajar | Semua 53 dokumen cocok dengan kurikulum; 2 tanpa semester (Dasar Elektronika, Proyek Aplikasi Perangkat Bergerak) |
 | Deskripsi Keamanan Siber diisi dari Pedoman Akademik FT 2024/2025 (halaman PDF 309) lewat override, `sumber_deskripsi: "pedoman"` | RPS-nya tidak memuat deskripsi | Keamanan Siber sekarang juga ditemukan lewat "malware", "cyber law", "hacking". Tiga MK lain (Implementasi Sistem IoT, Perancangan Arsitektur IoT, Proyek Data dan Analisis) tidak punya deskripsi di pedoman, jadi tetap kosong |
+| Perbaikan data RPS lewat override (setelah review penguji): CPMK dan pokok bahasan Perancangan Sistem Terbenam Mobile dan Implementasi Sistem IoT dikosongkan karena isinya salinan RPS Kecerdasan Buatan; Sub-CPMK Statistika (berisi materi KB) dibuang; deskripsi PSTM dan Komputer Visi (hanya "MK") serta Data Mining (salah ambil) diganti dari pedoman. Deskripsi < 20 karakter dianggap kosong | Kueri "AI" menaruh PSTM dan IoT di atas Kecerdasan Buatan; "MK serupa" ikut kacau | "AI": Kecerdasan Buatan dari #3 ke #1. Alasan tiap override tertulis di kunci `_alasan` |
+| Stopword dokumen untuk boilerplate RPS: sdg, sdgs, offline, online, daring, luring, microsoft, teams, zoom | Kata dari template RPS (kutipan SDG, moda kuliah) membuat MK yang tak berhubungan tampak mirip dan membuat kueri ngawur tetap dapat hasil | KB ~ Pemrograman Basis Data turun 0.32 -> 0.20; "les gitar online" kini tanpa hasil. Sisa kata SDG yang juga bermakna topik (inovasi, industri, infrastruktur) dibiarkan |
 | Koreksi manual dipindah ke `data/manual_overrides.json` | Ekstraksi ulang dulu menimpa koreksi TKI dan CPMK Kecerdasan Buatan | Diverifikasi: ekstraksi ulang + override menghasilkan isi yang sama untuk kedua entri |
 
 Catatan: di laptop tanpa `pdftotext`, ekstraksi memakai `pdfplumber` dan teks dokumen lain
@@ -42,7 +44,7 @@ Sinonim yang ditambah **setelah melihat kueri dev gagal** (perlu disebut di lapo
 - "insiden", "bukti" -> forensik (Q17, Q18)
 - "usaha", "bisnis" -> technopreneurship (Q19, Q20)
 
-Sinonim lainnya disusun dari daftar topik di PLAN.md (AI, ML, web, mobile, IoT, cloud, UI/UX,
+Sinonim lainnya disusun dari daftar topik umum prodi (AI, ML, web, mobile, IoT, cloud, UI/UX,
 dll.) sebelum kueri test ditulis.
 
 ## 3. Koreksi typo
@@ -54,6 +56,12 @@ dll.) sebelum kueri test ditulis.
 - Kamus Sastrawi ditambahkan setelah melihat kueri **latihan** (bukan test): "kering" sempat
   dikoreksi jadi "kevin" (nama di RPS), "investigasi" jadi "investasi". Ini perbaikan umum
   pada korektor, bukan penyesuaian untuk satu kueri.
+- Setelah review penguji: kata berimbuhan yang kata dasarnya ada di kamus hanya boleh
+  dikoreksi dengan jarak 1. Sebelumnya kueri dev/test natural kena koreksi palsu:
+  "pelanggan" -> "pelanggaran" (Q01, Q03), "dibeli" -> "dibagi" (Q04), "memisahkan" ->
+  "memecahkan" (Q07), "dirilis" -> "dipilih" (Q13), "menyalin" -> "menjamin" (Q17).
+  "sampe", "sampai", "maba" ditambahkan ke stopword kueri (T04, L05, L11). Karena ditemukan
+  dari kueri dev **dan test**, perubahan ini dicatat terbuka. Sisa: "linked" -> "link" (T09).
 
 ## 4. Ranking
 

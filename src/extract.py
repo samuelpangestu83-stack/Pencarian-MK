@@ -1,4 +1,4 @@
-"""Ekstraksi teks RPS (PDF) -> koleksi dokumen terstruktur (data/processed/courses.json).
+"""Ekstraksi teks RPS (PDF) -> koleksi dokumen terstruktur (data/processed/courses_extracted.json).
 
 Field per dokumen: id, nama, deskripsi, cpmk, pokok_bahasan, full_text, sumber.
 Format RPS tiap dosen beda-beda, jadi ekstraksi memakai heuristik regex + fallback.

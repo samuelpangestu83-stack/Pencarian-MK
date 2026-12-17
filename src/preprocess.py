@@ -18,6 +18,9 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 _stemmer = StemmerFactory().create_stemmer()
 STOPWORDS = set(StopWordRemoverFactory().get_stop_words()) | {
     "mahasiswa", "mampu", "mata", "kuliah", "pertemuan", "minggu", "sub", "cpmk",
+    # Boilerplate template RPS yang muncul di banyak dokumen tanpa terkait topik MK:
+    # kutipan SDG di kepala RPS dan keterangan moda kuliah (offline/online, MS Teams).
+    "sdg", "sdgs", "offline", "online", "daring", "luring", "microsoft", "teams", "zoom",
 }
 
 # Kata yang tidak di-stem karena stem-nya bertabrakan dengan kata lain:

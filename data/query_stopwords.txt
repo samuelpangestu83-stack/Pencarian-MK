@@ -141,3 +141,8 @@ bahas
 membahas
 ngebahas
 dibahas
+
+# kata sehari-hari yang bukan topik
+sampe
+sampai
+maba

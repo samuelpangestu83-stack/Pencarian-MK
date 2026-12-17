@@ -135,9 +135,17 @@ def add_kurikulum(docs):
     return docs
 
 
+def drop_junk(docs):
+    """Deskripsi yang terlalu pendek (mis. hanya "MK") dianggap kosong."""
+    for d in docs:
+        if len((d.get("deskripsi") or "").strip()) < 20:
+            d["deskripsi"] = ""
+    return docs
+
+
 def build(src=EXTRACTED, out=OUT):
     docs = json.loads(Path(src).read_text(encoding="utf-8"))
-    docs = add_kurikulum(merge_duplicates(apply_overrides(docs)))
+    docs = add_kurikulum(merge_duplicates(apply_overrides(drop_junk(docs))))
     docs.sort(key=lambda d: (d["semester"] or 99, d["nama"]))
     for i, d in enumerate(docs):
         d["id"] = i

@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Proyek
+logs/
+docs/*.pdf
+
+# Instruksi untuk asisten AI (tetap di laptop, tidak ikut repo)
+CLAUDE.md
+PLAN.md

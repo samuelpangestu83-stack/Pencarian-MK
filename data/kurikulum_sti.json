@@ -1,0 +1,332 @@
+[
+ {
+  "semester": 1,
+  "kode": "00051122",
+  "nama": "Pancasila",
+  "sks": 2
+ },
+ {
+  "semester": 1,
+  "kode": "00051142",
+  "nama": "Bahasa Indonesia",
+  "sks": 2
+ },
+ {
+  "semester": 1,
+  "kode": "15200562",
+  "nama": "Dasar Sistem & Teknologi Informasi",
+  "sks": 2
+ },
+ {
+  "semester": 1,
+  "kode": "15190682",
+  "nama": "Layanan Sistem & TI",
+  "sks": 2
+ },
+ {
+  "semester": 1,
+  "kode": "15190922",
+  "nama": "Komputasi Hijau",
+  "sks": 2
+ },
+ {
+  "semester": 1,
+  "kode": "15190553",
+  "nama": "Tata Kelola TI",
+  "sks": 2
+ },
+ {
+  "semester": 1,
+  "kode": "15190713",
+  "nama": "Arsitektur Komunikasi Data",
+  "sks": 3
+ },
+ {
+  "semester": 1,
+  "kode": "15190623",
+  "nama": "Struktur Data & Algoritma",
+  "sks": 3
+ },
+ {
+  "semester": 2,
+  "kode": "MKU",
+  "nama": "Pendidikan Agama",
+  "sks": 2
+ },
+ {
+  "semester": 2,
+  "kode": "MKU",
+  "nama": "Wawasan Pendidikan",
+  "sks": 2
+ },
+ {
+  "semester": 2,
+  "kode": "15190232",
+  "nama": "Statistika",
+  "sks": 2
+ },
+ {
+  "semester": 2,
+  "kode": "15190072",
+  "nama": "Kewarganegaraan",
+  "sks": 2
+ },
+ {
+  "semester": 2,
+  "kode": "15190603",
+  "nama": "Antar Muka & Visualisasi",
+  "sks": 3
+ },
+ {
+  "semester": 2,
+  "kode": "15190613",
+  "nama": "Dasar Pemrograman",
+  "sks": 3
+ },
+ {
+  "semester": 2,
+  "kode": "15190673",
+  "nama": "Basis Data",
+  "sks": 3
+ },
+ {
+  "semester": 2,
+  "kode": "15190763",
+  "nama": "Paradigma Sistem",
+  "sks": 2
+ },
+ {
+  "semester": 3,
+  "kode": "15190592",
+  "nama": "Data Raya & Pemrograman",
+  "sks": 2
+ },
+ {
+  "semester": 3,
+  "kode": "00051132",
+  "nama": "Bahasa Inggris",
+  "sks": 2
+ },
+ {
+  "semester": 3,
+  "kode": "15190432",
+  "nama": "Etika dan Profesionalisme",
+  "sks": 2
+ },
+ {
+  "semester": 3,
+  "kode": "15190183",
+  "nama": "Interaksi Manusia & Komputer",
+  "sks": 2
+ },
+ {
+  "semester": 3,
+  "kode": "15190643",
+  "nama": "Rekayasa Perangkat Lunak",
+  "sks": 3
+ },
+ {
+  "semester": 3,
+  "kode": "15190802",
+  "nama": "Dasar Sistem Terbenam",
+  "sks": 2
+ },
+ {
+  "semester": 3,
+  "kode": "15190873",
+  "nama": "Infrastruktur Jaringan Komputer",
+  "sks": 2
+ },
+ {
+  "semester": 3,
+  "kode": "15190213",
+  "nama": "Pemrograman Web",
+  "sks": 3
+ },
+ {
+  "semester": 4,
+  "kode": "15190692",
+  "nama": "Metodologi Penelitian",
+  "sks": 2
+ },
+ {
+  "semester": 4,
+  "kode": "15190703",
+  "nama": "Pemrograman Aplikasi Bergerak",
+  "sks": 3
+ },
+ {
+  "semester": 4,
+  "kode": "15190283",
+  "nama": "Pemrograman Jaringan",
+  "sks": 3
+ },
+ {
+  "semester": 4,
+  "kode": "15190523",
+  "nama": "Manajemen Proyek STI",
+  "sks": 3
+ },
+ {
+  "semester": 4,
+  "kode": "",
+  "nama": "Kecerdasan Buatan",
+  "sks": 3
+ },
+ {
+  "semester": 4,
+  "kode": "15190743",
+  "nama": "Perancangan Jaringan Mandiri",
+  "sks": 3
+ },
+ {
+  "semester": 4,
+  "kode": "15190733",
+  "nama": "Pemrograman Basis Data",
+  "sks": 3
+ },
+ {
+  "semester": 5,
+  "kode": "15190893",
+  "nama": "Integrasi Jaringan Mandiri/Mobile",
+  "sks": 3
+ },
+ {
+  "semester": 5,
+  "kode": "15190503",
+  "nama": "Komputasi Awan",
+  "sks": 3
+ },
+ {
+  "semester": 5,
+  "kode": "15190753",
+  "nama": "Forensik TI",
+  "sks": 3
+ },
+ {
+  "semester": 5,
+  "kode": "15190473",
+  "nama": "Pengolahan Citra",
+  "sks": 3
+ },
+ {
+  "semester": 5,
+  "kode": "15190783",
+  "nama": "Data Mining",
+  "sks": 3
+ },
+ {
+  "semester": 5,
+  "kode": "15190793",
+  "nama": "Temu Kembali Informasi",
+  "sks": 3
+ },
+ {
+  "semester": 5,
+  "kode": "15190723",
+  "nama": "Pembelajaran Mesin",
+  "sks": 3
+ },
+ {
+  "semester": 6,
+  "kode": "15190863",
+  "nama": "Perancangan Sistem Terbenam Mobile",
+  "sks": 3
+ },
+ {
+  "semester": 6,
+  "kode": "15190513",
+  "nama": "Komputer Visi",
+  "sks": 3
+ },
+ {
+  "semester": 6,
+  "kode": "15190823",
+  "nama": "Keamanan Siber",
+  "sks": 3
+ },
+ {
+  "semester": 6,
+  "kode": "15190963",
+  "nama": "Jaringan Komputer Awan",
+  "sks": 3
+ },
+ {
+  "semester": 6,
+  "kode": "15190903",
+  "nama": "Data dan Analisis (Data Science & Analytics)",
+  "sks": 3
+ },
+ {
+  "semester": 6,
+  "kode": "15190842",
+  "nama": "Praktek Kerja Lapangan",
+  "sks": 2
+ },
+ {
+  "semester": 6,
+  "kode": "15190852",
+  "nama": "Seminar Proposal Skripsi",
+  "sks": 2
+ },
+ {
+  "semester": 7,
+  "kode": "15190942",
+  "nama": "Technopreneurship & Inovasi",
+  "sks": 2
+ },
+ {
+  "semester": 7,
+  "kode": "15190833",
+  "nama": "Perancangan Arsitektur IoT",
+  "sks": 3
+ },
+ {
+  "semester": 7,
+  "kode": "",
+  "nama": "Proyek Interaksi Manusia Komputer",
+  "sks": 4
+ },
+ {
+  "semester": 7,
+  "kode": "15190973",
+  "nama": "Proyek Jaringan Komputer",
+  "sks": 4
+ },
+ {
+  "semester": 7,
+  "kode": "15190983",
+  "nama": "Proyek Data dan Analisis",
+  "sks": 4
+ },
+ {
+  "semester": 7,
+  "kode": "15190914",
+  "nama": "Kuliah Kerja Nyata (KKN)",
+  "sks": 4
+ },
+ {
+  "semester": 8,
+  "kode": "15190883",
+  "nama": "Implementasi Sistem IoT",
+  "sks": 4
+ },
+ {
+  "semester": 8,
+  "kode": "MKU",
+  "nama": "Logika & Penalaran Ilmiah",
+  "sks": 2
+ },
+ {
+  "semester": 8,
+  "kode": "50054024",
+  "nama": "Skripsi",
+  "sks": 4
+ },
+ {
+  "semester": 8,
+  "kode": "15191012",
+  "nama": "Makalah (Paper)",
+  "sks": 2
+ }
+]

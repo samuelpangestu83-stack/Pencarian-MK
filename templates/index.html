@@ -1,12 +1,226 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8">
-<title>Pencarian Mata Kuliah dari RPS</title>
-<style>body{font-family:sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem}
-.r{border-bottom:1px solid #ddd;padding:.7rem 0}.s{color:#666;font-size:.85rem}</style></head><body>
-<h2>Pencarian Mata Kuliah (RPS Prodi STI UNJ)</h2>
-<form><input name="q" value="{{ q }}" size="45" placeholder="mis. ingin belajar data engineering">
-<select name="model">{% for k,m in models.items() %}<option value="{{k}}" {{ 'selected' if k==key }}>{{ m.name }}</option>{% endfor %}</select>
-<button>Cari</button></form>
-{% for r in results %}<div class="r"><b>{{ r.nama }}</b> <span class="s">skor {{ r.skor }} · {{ r.sumber }}</span>
-<div>{{ r.deskripsi }}...</div></div>{% endfor %}
-{% if q and not results %}<p>Tidak ada hasil.</p>{% endif %}
-</body></html>
+{% extends "base.html" %}
+{% from "_ui.html" import icon, meta %}
+{% block title %}{% if q %}{{ q }} - {% endif %}Pencarian Mata kuliah STI{% endblock %}
+{% block page %}{{ 'page-results' if q else 'page-home' }}{% endblock %}
+
+{% block barsearch %}{% if q %}
+<form class="bar-search" id="cari" action="{{ url_for('home') }}" method="get" role="search">
+  <div class="search">
+    {{ icon('search') }}
+    <label class="sr-only" for="q">Cari mata kuliah</label>
+    <input id="q" name="q" type="search" value="{{ q }}" autocomplete="off" placeholder="Cari minat lain, mis. keamanan jaringan…">
+    <button class="btn" type="submit">Cari</button>
+  </div>
+  {% if model != 'bm25' %}<input type="hidden" name="model" value="{{ model }}">{% endif %}
+</form>
+{% endif %}{% endblock %}
+
+{# Satu baris hasil (tampilan satu model). m = model #}
+{% macro row(r, i, res, m) -%}
+{% set d = r.doc %}
+<li class="row" data-id="{{ r.id }}" data-semester="{{ d.semester or 'none' }}" data-sks="{{ d.sks or 'none' }}" data-jenis="{{ d.kategori }}">
+  <span class="no" aria-hidden="true">{{ i }}</span>
+  <h3 class="row-title"><a href="{{ url_for('detail', doc_id=r.id, q=q) }}"><span class="sr-only">Peringkat {{ i }}: </span>{{ d.nama }}</a></h3>
+  {{ meta(d, jenis) }}
+  {% if d.deskripsi %}<p class="desc">{{ snippet(d.deskripsi, 230)|hl(res.terms) }}</p>
+  {% else %}<p class="desc none">Deskripsi tidak tertulis di RPS.</p>{% endif %}
+  {% if r.cpmk_cocok %}<p class="cpmk"><b>CPMK</b>{{ snippet(r.cpmk_cocok[0], 170)|hl(res.terms) }}</p>{% endif %}
+  <div class="side">{{ score(r, m) }}</div>
+</li>
+{%- endmacro %}
+
+{# Meter skor tipis + angka 2 desimal (koma) #}
+{% macro score(r, m) -%}
+<span class="score" title="Skor {{ models[m] }} asli {{ '%.3f'|format(r.skor) }}, dibagi skor hasil teratas">
+  <meter class="bar" min="0" max="1" value="{{ '%.3f'|format(r.skor_norm) }}" aria-hidden="true"></meter>
+  <span><span class="sr-only">Skor relevansi </span>{{ ('%.2f'|format(r.skor_norm)).replace('.', ',') }}</span>
+</span>
+{%- endmacro %}
+
+{% macro blocks(res, m) -%}
+{% set prodi_block %}
+  <section class="block" aria-labelledby="prodi-{{ m }}">
+    <h2 class="block-title" id="prodi-{{ m }}">Mata kuliah prodi</h2>
+    {% if res.prodi %}
+    <ol class="list">{% for r in res.prodi %}{{ row(r, loop.index, res, m) }}{% endfor %}</ol>
+    {% else %}<p class="note">Tidak ada mata kuliah prodi yang cocok.</p>{% endif %}
+  </section>
+{% endset %}
+{% set mku_block %}
+  {% if res.mku %}
+  <details class="block mku-block" {{ 'open' if res.mku_first }}>
+    <summary>{{ icon('chevron')|replace('class="ico"', 'class="ico chev"')|safe }}Mata kuliah umum (MKU) <span class="n">{{ res.mku|length }}</span></summary>
+    <p class="sub">MKU wajib diambil semua prodi, jadi ditampilkan terpisah dari mata kuliah STI.</p>
+    <ol class="list">{% for r in res.mku %}{{ row(r, loop.index, res, m) }}{% endfor %}</ol>
+  </details>
+  {% endif %}
+{% endset %}
+{% if res.mku_first %}{{ mku_block }}{{ prodi_block }}{% else %}{{ prodi_block }}{{ mku_block }}{% endif %}
+{%- endmacro %}
+
+{# Satu sel tabel Bandingkan. Di kolom TF-IDF ada label perubahan peringkat terhadap BM25 #}
+{% macro cell(r, m) -%}
+{% if r %}{% set d = r.doc %}
+<td data-id="{{ r.id }}">
+  <a class="cmp-name" href="{{ url_for('detail', doc_id=r.id, q=q) }}">{{ d.nama }}</a>
+  {{ meta(d, jenis) }}
+  <div class="cmp-foot">{{ score(r, m) }}
+  {% if m == 'tfidf' %}{% set c = change.get(r.id) %}
+    {% if c is none %}<span class="chg chg-new">baru<span class="sr-only">, tidak ada di daftar BM25</span></span>
+    {% elif c > 0 %}<span class="chg chg-up">{{ icon('up', 14) }}naik {{ c }}<span class="sr-only"> dibanding BM25</span></span>
+    {% elif c < 0 %}<span class="chg chg-down">{{ icon('down', 14) }}turun {{ -c }}<span class="sr-only"> dibanding BM25</span></span>
+    {% else %}<span class="chg chg-same">tetap</span>{% endif %}
+  {% endif %}</div>
+</td>
+{%- else %}<td class="cmp-none">Tidak ada</td>{% endif %}
+{%- endmacro %}
+
+{% block body %}
+{% if not q %}
+<section class="hero">
+  <form id="cari" action="{{ url_for('home') }}" method="get" role="search">
+    <h1><label for="q">Mau belajar apa semester ini?</label></h1>
+    <p class="lede">Tulis minatmu pakai kata-katamu sendiri. Sistem mencocokkannya dengan deskripsi, CPMK, dan pokok bahasan di RPS {{ n_docs }} mata kuliah STI.</p>
+    <div class="search">
+      {{ icon('search', 20) }}
+      <input id="q" name="q" type="search" autocomplete="off" data-autofocus placeholder="mis. bikin aplikasi android…">
+      <button class="btn" type="submit">Cari</button>
+    </div>
+  </form>
+  <div class="chips">
+    <span id="contoh">Contoh:</span>
+    <ul aria-labelledby="contoh">
+      {% for e in examples %}<li><a href="{{ url_for('home', q=e) }}">{{ e }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="browse" aria-labelledby="bidang">
+  <h2 id="bidang">Jelajah per bidang</h2>
+  <p>{{ n_docs }} mata kuliah, dikelompokkan kelompok kami ke {{ rumpun|length }} rumpun.</p>
+  <ul class="groups">
+    {% for g in rumpun %}
+    <li class="group">
+      <h3>{{ g.nama }}</h3>
+      <p class="count">{{ g.docs|length }} mata kuliah</p>
+      <p class="eg">{{ g.docs[:3]|map(attribute='nama')|join(', ') }}{% if g.docs|length > 3 %}, dan {{ g.docs|length - 3 }} lainnya{% endif %}</p>
+      <details>
+        <summary>{{ icon('chevron', 16)|replace('class="ico"', 'class="ico chev"')|safe }}Lihat semua</summary>
+        <ul>{% for d in g.docs %}<li><a href="{{ url_for('detail', doc_id=d.id) }}">{{ d.nama }}</a><span>{{ 'Smt ' ~ d.semester if d.semester else 'Pilihan' }}</span></li>{% endfor %}</ul>
+      </details>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+{% else %}
+<div class="results {{ 'compare-mode' if model == 'both' else 'single' }}">
+  <div class="res-head">
+    <h1>Hasil untuk &ldquo;{{ q }}&rdquo;</h1>
+    {% if first.prodi or first.mku %}
+    <p class="stats" aria-live="polite">
+      {% if model == 'both' %}{{ total }} mata kuliah dari kedua model{% else %}<span data-visible>{{ total }}</span> mata kuliah{% endif %} &middot; {{ '%.0f'|format(ms) if ms >= 1 else '<1' }} ms
+    </p>
+    {% endif %}
+    <div class="toolbar">
+      <span class="lbl" id="model-lbl">Model</span>
+      <div class="seg" role="group" aria-labelledby="model-lbl">
+        {% for k, label in models.items() %}
+        <a href="{{ url_for('home', q=q, model=k, f=fields if fields|length < 4 else none, asli=none if use_typo else 1) }}" {% if k == model %}aria-current="page"{% endif %} translate="no">{{ label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    {% if first.corrected %}
+    <p class="notice">Ejaan dikoreksi: menampilkan hasil untuk <b>{{ first.corrected }}</b>.
+      <a href="{{ url_for('home', q=q, model=model, f=fields, asli=1) }}">Cari persis &ldquo;{{ q }}&rdquo;</a></p>
+    {% elif not use_typo %}
+    <p class="notice">Mencari persis seperti yang diketik, tanpa koreksi ejaan.</p>
+    {% endif %}
+    {% if first.prodi and first.prioritas_dasar %}
+    <p class="notice">Kueri ini umum, jadi mata kuliah pengantar (nama berawalan &ldquo;Dasar&rdquo;) dan prasyaratnya ditampilkan lebih dulu. Skornya tetap skor asli model.</p>
+    {% endif %}
+  </div>
+
+  <details class="filters" id="filters" open>
+    <summary>{{ icon('filter') }}Filter <span class="active-n" data-active-n></span></summary>
+    <div class="filters-in">
+      {% if (first.prodi or first.mku) and model != 'both' %}
+      {% set facet_labels = {'semester': 'Semester', 'sks': 'SKS', 'jenis': 'Jenis'} %}
+      {% for key in ['semester', 'sks', 'jenis'] if facet[key]|length > 1 %}
+      <fieldset class="facet" data-facet="{{ key }}">
+        <legend>{{ facet_labels[key] }}</legend>
+        {% for val, n in facet[key] %}
+        <label class="check"><input type="checkbox" value="{{ val if val is not none else 'none' }}">
+          <span>{% if key == 'semester' %}{{ 'Semester ' ~ val if val else 'Tanpa semester' }}{% elif key == 'sks' %}{{ val ~ ' SKS' if val else 'SKS belum ada' }}{% else %}{{ jenis[val] }}{% endif %}</span>
+          <span class="n">{{ n }}</span></label>
+        {% endfor %}
+      </fieldset>
+      {% endfor %}
+      <button class="link-btn" type="button" data-reset hidden>Hapus semua filter</button>
+      {% endif %}
+      <fieldset class="facet">
+        <legend>Cari di</legend>
+        <p class="hint">Mengubah ini menjalankan pencarian ulang.</p>
+        {% for k, label in field_labels.items() %}
+        <label class="check"><input type="checkbox" name="f" value="{{ k }}" form="cari" data-resubmit {{ 'checked' if k in fields }}><span>{{ label }}</span></label>
+        {% endfor %}
+      </fieldset>
+      <button class="btn apply" type="submit" form="cari">Terapkan</button>
+    </div>
+  </details>
+
+  <div class="res-body">
+    {% if not first.prodi and not first.mku %}
+    <div class="empty">
+      <h2>Belum ada mata kuliah yang cocok dengan &ldquo;{{ q }}&rdquo;</h2>
+      <p>Beberapa hal yang bisa dicoba:</p>
+      <ul>
+        <li>Pakai kata yang lebih umum, misalnya &ldquo;jaringan&rdquo; alih-alih nama alat tertentu.</li>
+        {% if fields|length < 4 %}<li><a href="{{ url_for('home', q=q, model=model) }}">Cari di semua bagian RPS</a>, sekarang hanya di {{ fields|map('replace','_',' ')|join(', ') }}.</li>{% endif %}
+        <li>Coba contoh: {% for e in examples[:3] %}<a href="{{ url_for('home', q=e, model=model) }}">{{ e }}</a>{{ ', ' if not loop.last }}{% endfor %}.</li>
+      </ul>
+    </div>
+    {% elif model == 'both' %}
+    {% set n_tfidf = (results.tfidf.prodi + results.tfidf.mku)|length %}
+    <p class="compare-sum">{% if same == n_tfidf %}Kedua model menemukan {{ same }} mata kuliah yang sama; yang bisa berbeda hanya urutannya.{% else %}{{ same }} dari {{ n_tfidf }} mata kuliah hasil TF-IDF juga muncul di BM25.{% endif %}
+      Label di kolom TF-IDF membandingkan peringkatnya dengan BM25.<span class="hint-hover"> Arahkan kursor ke satu mata kuliah untuk menandai pasangannya di kolom sebelah.</span></p>
+    <table class="cmp">
+      <caption class="sr-only">Perbandingan peringkat BM25 dan TF-IDF untuk &ldquo;{{ q }}&rdquo;</caption>
+      <colgroup><col class="cmp-c-no"><col><col></colgroup>
+      <thead>
+        <tr>
+          <th scope="col" class="cmp-no"><span aria-hidden="true">#</span><span class="sr-only">Peringkat</span></th>
+          <th scope="col"><span class="cmp-model" translate="no">BM25</span><span class="cmp-desc">Bobot kata jenuh (k1) dan dinormalisasi panjang dokumen (b).</span></th>
+          <th scope="col"><span class="cmp-model" translate="no">TF-IDF</span><span class="cmp-desc">Cosine antara vektor TF-IDF kueri dan dokumen.</span></th>
+        </tr>
+      </thead>
+      {% for g in pairs %}
+      <tbody {% if g.block == 'mku' and not results.bm25.mku_first %}data-folded{% endif %}>
+        <tr class="cmp-group">
+          <th colspan="3" scope="colgroup">
+            {% if g.block == 'mku' %}<span>Mata kuliah umum (MKU)</span>
+            <button class="link-btn" type="button" data-fold aria-expanded="true" hidden>Sembunyikan</button>
+            <small>MKU wajib diambil semua prodi, jadi ditampilkan terpisah dari mata kuliah STI.</small>
+            {% else %}Mata kuliah prodi{% endif %}
+          </th>
+        </tr>
+        {% for a, b in g.rows %}
+        <tr>
+          <th scope="row" class="cmp-no">{{ loop.index }}</th>
+          {{ cell(a, 'bm25') }}
+          {{ cell(b, 'tfidf') }}
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="cmp-none">Tidak ada mata kuliah prodi yang cocok.</td></tr>
+        {% endfor %}
+      </tbody>
+      {% endfor %}
+    </table>
+    {% else %}
+      {% for m, res in results.items() %}{{ blocks(res, m) }}{% endfor %}
+    {% endif %}
+    {% if model != 'both' %}<p class="filter-empty" data-filter-empty hidden>Tidak ada hasil yang cocok dengan filter ini. <button class="link-btn" type="button" data-reset>Hapus semua filter</button></p>{% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

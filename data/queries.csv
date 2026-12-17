@@ -1,0 +1,31 @@
+id,teks,set,target_mk
+Q01,Saya ingin merancang tabel supaya data pelanggan tidak berulang.,dev,Basis Data
+Q02,Bagaimana cara mengambil dan memperbarui data dengan SQL?,dev,Basis Data
+Q03,Saya ingin mengelompokkan pelanggan berdasarkan pola belanjanya.,dev,Data Mining
+Q04,Bagaimana menemukan produk yang sering dibeli bersamaan?,dev,Data Mining
+Q05,Saya ingin membuat program yang mencari solusi dengan heuristik.,dev,Kecerdasan Buatan
+Q06,Bagaimana cara memperbaiki kualitas gambar yang buram?,dev,Pengolahan Citra
+Q07,Saya ingin memisahkan objek dari latar belakang foto.,dev,Pengolahan Citra
+Q08,Bagaimana membuat mesin pencari yang mengurutkan dokumen?,dev,Temu Kembali Informasi
+Q09,Saya ingin menilai apakah hasil pencarian cocok dengan kata kunci.,dev,Temu Kembali Informasi
+Q10,Saya ingin membuat situs dinamis yang menyimpan data pengguna.,dev,Pemrograman Web
+Q11,Bagaimana membangun aplikasi web menggunakan Laravel?,dev,Pemrograman Web
+Q12,Saya ingin aplikasi ponsel saya bisa mengambil data dari web service.,dev,Pemrograman Aplikasi Bergerak
+Q13,Bagaimana merancang pengujian sebelum perangkat lunak dirilis?,dev,Rekayasa Perangkat Lunak
+Q14,Saya ingin mengelola perubahan kebutuhan saat mengembangkan aplikasi.,dev,Rekayasa Perangkat Lunak
+Q15,Apa yang perlu saya pelajari untuk menjalankan aplikasi dalam kontainer?,dev,Komputasi Awan
+Q16,"Saya ingin memahami kapan harus memakai IaaS, PaaS, atau SaaS.",dev,Komputasi Awan
+Q17,Bagaimana menyalin bukti digital untuk menyelidiki sebuah insiden?,dev,Forensik TI
+Q18,Saya ingin menganalisis jejak insiden pada jaringan komputer.,dev,Forensik TI
+Q19,Bagaimana menilai peluang usaha dari sebuah ide aplikasi?,dev,Technopreneurship & Inovasi
+Q20,Saya ingin menyusun rencana bisnis dan strategi pemasaran produk digital.,dev,Technopreneurship & Inovasi
+T01,gimana caranya ngelindungin sistem dari serangan hacker,test,Keamanan Siber
+T02,cobit,test,Tata Kelola TI
+T03,nulis karya ilmiah pake bahasa indonesia yg bener,test,Bahasa Indonesia
+T04,ngatur proyek jaringan dari inisiasi sampe dokumentasi,test,Proyek Jaringan Komputer
+T05,embeded system dasar,test,Dasar Sistem Terbenam
+T06,hakikat pendidikan dan karakter pendidik,test,Wawasan Pendidikan
+T07,cara baca sebaran data sama kemiringan diagram,test,Statistika
+T08,UX design buat aplikasi,test,Antar Muka & Visualisasi
+T09,linked list stack queue,test,Struktur Data & Algoritma
+T10,mau bikin proposal penelitian kualitatif,test,Seminar Proposal Skripsi

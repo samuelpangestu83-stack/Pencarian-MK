@@ -1,0 +1,301 @@
+query_id,set,model,varian,P@5,nDCG@5,AP@10,top5
+Q01,dev,bm25,utama,0.6000,0.8807,0.8125,Pemrograman Basis Data | Basis Data | Dasar Pemrograman | Pemrograman Web | Data dan Analisis (Data Science & Analytics)
+Q01,dev,bm25,tanpa sinonim,0.2000,0.0923,0.2083,Dasar Pemrograman | Data dan Analisis (Data Science & Analytics) | Infrastruktur Jaringan Komputer | Integrasi Jaringan Mandiri/Mobile | Data Raya & Pemrograman
+Q01,dev,bm25,tanpa koreksi typo,0.6000,0.8807,0.8125,Pemrograman Basis Data | Basis Data | Dasar Pemrograman | Pemrograman Web | Data dan Analisis (Data Science & Analytics)
+Q01,dev,bm25,tanpa pemisahan MKU,0.6000,0.8807,0.8125,Pemrograman Basis Data | Basis Data | Dasar Pemrograman | Pemrograman Web | Data dan Analisis (Data Science & Analytics)
+Q01,dev,bm25,tanpa prioritas dasar,0.6000,0.8807,0.8125,Pemrograman Basis Data | Basis Data | Dasar Pemrograman | Pemrograman Web | Data dan Analisis (Data Science & Analytics)
+Q01,dev,tfidf,utama,0.6000,0.8807,0.7986,Basis Data | Pemrograman Basis Data | Dasar Pemrograman | Pemrograman Web | Infrastruktur Jaringan Komputer
+Q01,dev,tfidf,tanpa sinonim,0.2000,0.0923,0.3382,Dasar Pemrograman | Infrastruktur Jaringan Komputer | Data dan Analisis (Data Science & Analytics) | Integrasi Jaringan Mandiri/Mobile | Data Raya & Pemrograman
+Q01,dev,tfidf,tanpa koreksi typo,0.6000,0.8807,0.7986,Basis Data | Pemrograman Basis Data | Dasar Pemrograman | Pemrograman Web | Infrastruktur Jaringan Komputer
+Q01,dev,tfidf,tanpa pemisahan MKU,0.6000,0.8807,0.7986,Basis Data | Pemrograman Basis Data | Dasar Pemrograman | Pemrograman Web | Infrastruktur Jaringan Komputer
+Q01,dev,tfidf,tanpa prioritas dasar,0.6000,0.8807,0.7986,Basis Data | Pemrograman Basis Data | Dasar Pemrograman | Pemrograman Web | Infrastruktur Jaringan Komputer
+Q02,dev,bm25,utama,0.6000,1.0000,1.0000,Pemrograman Basis Data | Basis Data | Pemrograman Web | Temu Kembali Informasi | Metodologi Penelitian
+Q02,dev,bm25,tanpa sinonim,0.4000,0.8671,0.6667,Basis Data | Pemrograman Basis Data | Metodologi Penelitian | Data Raya & Pemrograman | Seminar Proposal Skripsi
+Q02,dev,bm25,tanpa koreksi typo,0.6000,1.0000,1.0000,Pemrograman Basis Data | Basis Data | Pemrograman Web | Temu Kembali Informasi | Metodologi Penelitian
+Q02,dev,bm25,tanpa pemisahan MKU,0.6000,1.0000,1.0000,Pemrograman Basis Data | Basis Data | Pemrograman Web | Temu Kembali Informasi | Metodologi Penelitian
+Q02,dev,bm25,tanpa prioritas dasar,0.6000,1.0000,1.0000,Pemrograman Basis Data | Basis Data | Pemrograman Web | Temu Kembali Informasi | Metodologi Penelitian
+Q02,dev,tfidf,utama,0.6000,1.0000,1.0000,Basis Data | Pemrograman Basis Data | Pemrograman Web | Temu Kembali Informasi | Metodologi Penelitian
+Q02,dev,tfidf,tanpa sinonim,0.4000,0.8671,0.6667,Basis Data | Pemrograman Basis Data | Metodologi Penelitian | Data Raya & Pemrograman | Dasar Sistem & Teknologi Informasi
+Q02,dev,tfidf,tanpa koreksi typo,0.6000,1.0000,1.0000,Basis Data | Pemrograman Basis Data | Pemrograman Web | Temu Kembali Informasi | Metodologi Penelitian
+Q02,dev,tfidf,tanpa pemisahan MKU,0.6000,1.0000,1.0000,Basis Data | Pemrograman Basis Data | Pemrograman Web | Temu Kembali Informasi | Metodologi Penelitian
+Q02,dev,tfidf,tanpa prioritas dasar,0.6000,1.0000,1.0000,Basis Data | Pemrograman Basis Data | Pemrograman Web | Temu Kembali Informasi | Metodologi Penelitian
+Q03,dev,bm25,utama,0.4000,0.6825,0.6429,Data Mining | Temu Kembali Informasi | Layanan Sistem & TI | Pembelajaran Mesin | Rekayasa Perangkat Lunak
+Q03,dev,bm25,tanpa sinonim,0.6000,0.6720,0.5250,Data Mining | Layanan Sistem & TI | Rekayasa Perangkat Lunak | Statistika | Data Raya & Pemrograman
+Q03,dev,bm25,tanpa koreksi typo,0.4000,0.6825,0.6429,Data Mining | Temu Kembali Informasi | Layanan Sistem & TI | Pembelajaran Mesin | Rekayasa Perangkat Lunak
+Q03,dev,bm25,tanpa pemisahan MKU,0.4000,0.6825,0.6429,Data Mining | Temu Kembali Informasi | Layanan Sistem & TI | Pembelajaran Mesin | Rekayasa Perangkat Lunak
+Q03,dev,bm25,tanpa prioritas dasar,0.4000,0.6825,0.6429,Data Mining | Temu Kembali Informasi | Layanan Sistem & TI | Pembelajaran Mesin | Rekayasa Perangkat Lunak
+Q03,dev,tfidf,utama,0.4000,0.6616,0.6179,Data Mining | Temu Kembali Informasi | Layanan Sistem & TI | Rekayasa Perangkat Lunak | Pembelajaran Mesin
+Q03,dev,tfidf,tanpa sinonim,0.6000,0.6720,0.5250,Data Mining | Layanan Sistem & TI | Rekayasa Perangkat Lunak | Statistika | Data Raya & Pemrograman
+Q03,dev,tfidf,tanpa koreksi typo,0.4000,0.6616,0.6179,Data Mining | Temu Kembali Informasi | Layanan Sistem & TI | Rekayasa Perangkat Lunak | Pembelajaran Mesin
+Q03,dev,tfidf,tanpa pemisahan MKU,0.4000,0.6616,0.6179,Data Mining | Temu Kembali Informasi | Layanan Sistem & TI | Rekayasa Perangkat Lunak | Pembelajaran Mesin
+Q03,dev,tfidf,tanpa prioritas dasar,0.4000,0.6616,0.6179,Data Mining | Temu Kembali Informasi | Layanan Sistem & TI | Rekayasa Perangkat Lunak | Pembelajaran Mesin
+Q04,dev,bm25,utama,0.4000,0.8403,0.7778,Data Mining | Data Raya & Pemrograman | Dasar Sistem Terbenam | Pemrograman Web | Perancangan Jaringan Mandiri
+Q04,dev,bm25,tanpa sinonim,0.2000,0.3194,0.4167,Data Raya & Pemrograman | Dasar Sistem Terbenam | Pemrograman Web | Perancangan Jaringan Mandiri | Layanan Sistem & TI
+Q04,dev,bm25,tanpa koreksi typo,0.4000,0.8403,0.7778,Data Mining | Data Raya & Pemrograman | Dasar Sistem Terbenam | Pemrograman Web | Perancangan Jaringan Mandiri
+Q04,dev,bm25,tanpa pemisahan MKU,0.4000,0.8403,0.7778,Data Mining | Data Raya & Pemrograman | Dasar Sistem Terbenam | Pemrograman Web | Perancangan Jaringan Mandiri
+Q04,dev,bm25,tanpa prioritas dasar,0.4000,0.8403,0.7778,Data Mining | Data Raya & Pemrograman | Dasar Sistem Terbenam | Pemrograman Web | Perancangan Jaringan Mandiri
+Q04,dev,tfidf,utama,0.4000,0.7623,0.5778,Data Mining | Dasar Sistem Terbenam | Perancangan Jaringan Mandiri | Paradigma Sistem | Basis Data
+Q04,dev,tfidf,tanpa sinonim,0.2000,0.1376,0.1667,Dasar Sistem Terbenam | Perancangan Jaringan Mandiri | Paradigma Sistem | Basis Data | Pemrograman Web
+Q04,dev,tfidf,tanpa koreksi typo,0.4000,0.7623,0.5778,Data Mining | Dasar Sistem Terbenam | Perancangan Jaringan Mandiri | Paradigma Sistem | Basis Data
+Q04,dev,tfidf,tanpa pemisahan MKU,0.4000,0.7623,0.5778,Data Mining | Dasar Sistem Terbenam | Perancangan Jaringan Mandiri | Paradigma Sistem | Basis Data
+Q04,dev,tfidf,tanpa prioritas dasar,0.4000,0.7623,0.5778,Data Mining | Dasar Sistem Terbenam | Perancangan Jaringan Mandiri | Paradigma Sistem | Basis Data
+Q05,dev,bm25,utama,0.4000,0.8403,0.6667,Kecerdasan Buatan | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Antar Muka & Visualisasi | Data Raya & Pemrograman
+Q05,dev,bm25,tanpa sinonim,0.4000,0.6388,0.5556,Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Kecerdasan Buatan | Antar Muka & Visualisasi | Data Raya & Pemrograman
+Q05,dev,bm25,tanpa koreksi typo,0.4000,0.8403,0.6667,Kecerdasan Buatan | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Antar Muka & Visualisasi | Data Raya & Pemrograman
+Q05,dev,bm25,tanpa pemisahan MKU,0.4000,0.8403,0.6667,Kecerdasan Buatan | Rekayasa Perangkat Lunak | Wawasan Pendidikan | Interaksi Manusia & Komputer | Antar Muka & Visualisasi
+Q05,dev,bm25,tanpa prioritas dasar,0.4000,0.8403,0.6667,Kecerdasan Buatan | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Antar Muka & Visualisasi | Data Raya & Pemrograman
+Q05,dev,tfidf,utama,0.4000,0.8403,0.7667,Kecerdasan Buatan | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Antar Muka & Visualisasi | Dasar Elektronika
+Q05,dev,tfidf,tanpa sinonim,0.4000,0.8403,0.7667,Kecerdasan Buatan | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Antar Muka & Visualisasi | Dasar Elektronika
+Q05,dev,tfidf,tanpa koreksi typo,0.4000,0.8403,0.7667,Kecerdasan Buatan | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Antar Muka & Visualisasi | Dasar Elektronika
+Q05,dev,tfidf,tanpa pemisahan MKU,0.4000,0.8403,0.6667,Kecerdasan Buatan | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Wawasan Pendidikan | Antar Muka & Visualisasi
+Q05,dev,tfidf,tanpa prioritas dasar,0.4000,0.8403,0.7667,Kecerdasan Buatan | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Antar Muka & Visualisasi | Dasar Elektronika
+Q06,dev,bm25,utama,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Komputasi Hijau | Data Mining | Proyek Jaringan Komputer
+Q06,dev,bm25,tanpa sinonim,0.0000,0.0000,0.0000,Komputasi Hijau | Proyek Jaringan Komputer | Dasar Elektronika | Pemrograman Basis Data | Kecerdasan Buatan
+Q06,dev,bm25,tanpa koreksi typo,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Komputasi Hijau | Data Mining | Proyek Jaringan Komputer
+Q06,dev,bm25,tanpa pemisahan MKU,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Komputasi Hijau | Data Mining | Proyek Jaringan Komputer
+Q06,dev,bm25,tanpa prioritas dasar,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Komputasi Hijau | Data Mining | Proyek Jaringan Komputer
+Q06,dev,tfidf,utama,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Komputasi Hijau | Data Mining | Dasar Elektronika
+Q06,dev,tfidf,tanpa sinonim,0.0000,0.0000,0.0000,Komputasi Hijau | Dasar Elektronika | Proyek Jaringan Komputer | Pemrograman Basis Data | Kecerdasan Buatan
+Q06,dev,tfidf,tanpa koreksi typo,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Komputasi Hijau | Data Mining | Dasar Elektronika
+Q06,dev,tfidf,tanpa pemisahan MKU,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Komputasi Hijau | Data Mining | Dasar Elektronika
+Q06,dev,tfidf,tanpa prioritas dasar,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Komputasi Hijau | Data Mining | Dasar Elektronika
+Q07,dev,bm25,utama,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Rekayasa Perangkat Lunak | Seminar Proposal Skripsi | Struktur Data & Algoritma
+Q07,dev,bm25,tanpa sinonim,0.0000,0.0000,0.0000,Rekayasa Perangkat Lunak | Seminar Proposal Skripsi | Struktur Data & Algoritma
+Q07,dev,bm25,tanpa koreksi typo,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Rekayasa Perangkat Lunak | Seminar Proposal Skripsi | Struktur Data & Algoritma
+Q07,dev,bm25,tanpa pemisahan MKU,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Rekayasa Perangkat Lunak | Seminar Proposal Skripsi | Struktur Data & Algoritma
+Q07,dev,bm25,tanpa prioritas dasar,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Rekayasa Perangkat Lunak | Seminar Proposal Skripsi | Struktur Data & Algoritma
+Q07,dev,tfidf,utama,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Seminar Proposal Skripsi | Rekayasa Perangkat Lunak | Struktur Data & Algoritma
+Q07,dev,tfidf,tanpa sinonim,0.0000,0.0000,0.0000,Seminar Proposal Skripsi | Rekayasa Perangkat Lunak | Struktur Data & Algoritma
+Q07,dev,tfidf,tanpa koreksi typo,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Seminar Proposal Skripsi | Rekayasa Perangkat Lunak | Struktur Data & Algoritma
+Q07,dev,tfidf,tanpa pemisahan MKU,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Seminar Proposal Skripsi | Rekayasa Perangkat Lunak | Struktur Data & Algoritma
+Q07,dev,tfidf,tanpa prioritas dasar,0.4000,1.0000,1.0000,Pengolahan Citra | Komputer Visi | Seminar Proposal Skripsi | Rekayasa Perangkat Lunak | Struktur Data & Algoritma
+Q08,dev,bm25,utama,0.6000,0.8791,0.9167,Temu Kembali Informasi | Struktur Data & Algoritma | Kecerdasan Buatan | Pembelajaran Mesin | Jaringan Komputer Awan
+Q08,dev,bm25,tanpa sinonim,0.4000,0.4212,0.5417,Kecerdasan Buatan | Pembelajaran Mesin | Struktur Data & Algoritma | Jaringan Komputer Awan | Data Mining
+Q08,dev,bm25,tanpa koreksi typo,0.6000,0.8791,0.9167,Temu Kembali Informasi | Struktur Data & Algoritma | Kecerdasan Buatan | Pembelajaran Mesin | Jaringan Komputer Awan
+Q08,dev,bm25,tanpa pemisahan MKU,0.6000,0.8791,0.9167,Temu Kembali Informasi | Struktur Data & Algoritma | Kecerdasan Buatan | Pembelajaran Mesin | Jaringan Komputer Awan
+Q08,dev,bm25,tanpa prioritas dasar,0.6000,0.8791,0.9167,Temu Kembali Informasi | Struktur Data & Algoritma | Kecerdasan Buatan | Pembelajaran Mesin | Jaringan Komputer Awan
+Q08,dev,tfidf,utama,0.6000,0.8791,0.9167,Temu Kembali Informasi | Struktur Data & Algoritma | Kecerdasan Buatan | Pembelajaran Mesin | Jaringan Komputer Awan
+Q08,dev,tfidf,tanpa sinonim,0.4000,0.3175,0.3854,Pembelajaran Mesin | Kecerdasan Buatan | Struktur Data & Algoritma | Jaringan Komputer Awan | Data Mining
+Q08,dev,tfidf,tanpa koreksi typo,0.6000,0.8791,0.9167,Temu Kembali Informasi | Struktur Data & Algoritma | Kecerdasan Buatan | Pembelajaran Mesin | Jaringan Komputer Awan
+Q08,dev,tfidf,tanpa pemisahan MKU,0.6000,0.8791,0.9167,Temu Kembali Informasi | Struktur Data & Algoritma | Kecerdasan Buatan | Pembelajaran Mesin | Jaringan Komputer Awan
+Q08,dev,tfidf,tanpa prioritas dasar,0.6000,0.8791,0.9167,Temu Kembali Informasi | Struktur Data & Algoritma | Kecerdasan Buatan | Pembelajaran Mesin | Jaringan Komputer Awan
+Q09,dev,bm25,utama,0.4000,0.9239,0.7500,Temu Kembali Informasi | Struktur Data & Algoritma | Manajemen Proyek STI | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi
+Q09,dev,bm25,tanpa sinonim,0.0000,0.0000,0.0000,Manajemen Proyek STI | Struktur Data & Algoritma | Dasar Sistem Terbenam | Pemrograman Web | Perancangan Jaringan Mandiri
+Q09,dev,bm25,tanpa koreksi typo,0.4000,0.9239,0.7500,Temu Kembali Informasi | Struktur Data & Algoritma | Manajemen Proyek STI | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi
+Q09,dev,bm25,tanpa pemisahan MKU,0.4000,0.9239,0.7500,Temu Kembali Informasi | Struktur Data & Algoritma | Manajemen Proyek STI | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi
+Q09,dev,bm25,tanpa prioritas dasar,0.4000,0.9239,0.7500,Temu Kembali Informasi | Struktur Data & Algoritma | Manajemen Proyek STI | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi
+Q09,dev,tfidf,utama,0.4000,0.9502,0.8333,Temu Kembali Informasi | Struktur Data & Algoritma | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi | Dasar Sistem Terbenam
+Q09,dev,tfidf,tanpa sinonim,0.0000,0.0000,0.0000,Dasar Sistem Terbenam | Perancangan Jaringan Mandiri | Manajemen Proyek STI | Paradigma Sistem | Basis Data
+Q09,dev,tfidf,tanpa koreksi typo,0.4000,0.9502,0.8333,Temu Kembali Informasi | Struktur Data & Algoritma | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi | Dasar Sistem Terbenam
+Q09,dev,tfidf,tanpa pemisahan MKU,0.4000,0.9502,0.8333,Temu Kembali Informasi | Struktur Data & Algoritma | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi | Dasar Sistem Terbenam
+Q09,dev,tfidf,tanpa prioritas dasar,0.4000,0.9502,0.8333,Temu Kembali Informasi | Struktur Data & Algoritma | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi | Dasar Sistem Terbenam
+Q10,dev,bm25,utama,0.4000,0.6702,0.3500,Pemrograman Web | Pemrograman Aplikasi Bergerak | Paradigma Sistem | Dasar Elektronika | Interaksi Manusia & Komputer
+Q10,dev,bm25,tanpa sinonim,0.2000,0.2808,0.1389,Pemrograman Aplikasi Bergerak | Dasar Elektronika | Pemrograman Web | Paradigma Sistem | Data Mining
+Q10,dev,bm25,tanpa koreksi typo,0.4000,0.6702,0.3500,Pemrograman Web | Pemrograman Aplikasi Bergerak | Paradigma Sistem | Dasar Elektronika | Interaksi Manusia & Komputer
+Q10,dev,bm25,tanpa pemisahan MKU,0.4000,0.6702,0.3500,Pemrograman Web | Pemrograman Aplikasi Bergerak | Paradigma Sistem | Dasar Elektronika | Interaksi Manusia & Komputer
+Q10,dev,bm25,tanpa prioritas dasar,0.4000,0.6702,0.3500,Pemrograman Web | Pemrograman Aplikasi Bergerak | Paradigma Sistem | Dasar Elektronika | Interaksi Manusia & Komputer
+Q10,dev,tfidf,utama,0.2000,0.5615,0.3958,Pemrograman Web | Paradigma Sistem | Pemrograman Aplikasi Bergerak | Perancangan Jaringan Mandiri | Layanan Sistem & TI
+Q10,dev,tfidf,tanpa sinonim,0.2000,0.5615,0.3125,Pemrograman Web | Pemrograman Aplikasi Bergerak | Paradigma Sistem | Dasar Elektronika | Perancangan Jaringan Mandiri
+Q10,dev,tfidf,tanpa koreksi typo,0.2000,0.5615,0.3958,Pemrograman Web | Paradigma Sistem | Pemrograman Aplikasi Bergerak | Perancangan Jaringan Mandiri | Layanan Sistem & TI
+Q10,dev,tfidf,tanpa pemisahan MKU,0.2000,0.5615,0.3958,Pemrograman Web | Paradigma Sistem | Pemrograman Aplikasi Bergerak | Perancangan Jaringan Mandiri | Layanan Sistem & TI
+Q10,dev,tfidf,tanpa prioritas dasar,0.2000,0.5615,0.3958,Pemrograman Web | Paradigma Sistem | Pemrograman Aplikasi Bergerak | Perancangan Jaringan Mandiri | Layanan Sistem & TI
+Q11,dev,bm25,utama,0.4000,0.9072,0.7000,Pemrograman Web | Pemrograman Aplikasi Bergerak | Jaringan Komputer Awan | Pemrograman Jaringan | Komputasi Awan
+Q11,dev,bm25,tanpa sinonim,0.4000,0.9072,0.7000,Pemrograman Web | Pemrograman Aplikasi Bergerak | Jaringan Komputer Awan | Pemrograman Jaringan | Komputasi Awan
+Q11,dev,bm25,tanpa koreksi typo,0.4000,0.9072,0.7000,Pemrograman Web | Pemrograman Aplikasi Bergerak | Jaringan Komputer Awan | Pemrograman Jaringan | Komputasi Awan
+Q11,dev,bm25,tanpa pemisahan MKU,0.4000,0.9072,0.7000,Pemrograman Web | Pemrograman Aplikasi Bergerak | Jaringan Komputer Awan | Pemrograman Jaringan | Komputasi Awan
+Q11,dev,bm25,tanpa prioritas dasar,0.4000,0.9072,0.7000,Pemrograman Web | Pemrograman Aplikasi Bergerak | Jaringan Komputer Awan | Pemrograman Jaringan | Komputasi Awan
+Q11,dev,tfidf,utama,0.2000,0.7602,0.6667,Pemrograman Web | Jaringan Komputer Awan | Pemrograman Aplikasi Bergerak | Pemrograman Jaringan | Antar Muka & Visualisasi
+Q11,dev,tfidf,tanpa sinonim,0.2000,0.7602,0.6667,Pemrograman Web | Jaringan Komputer Awan | Pemrograman Aplikasi Bergerak | Pemrograman Jaringan | Antar Muka & Visualisasi
+Q11,dev,tfidf,tanpa koreksi typo,0.2000,0.7602,0.6667,Pemrograman Web | Jaringan Komputer Awan | Pemrograman Aplikasi Bergerak | Pemrograman Jaringan | Antar Muka & Visualisasi
+Q11,dev,tfidf,tanpa pemisahan MKU,0.2000,0.7602,0.6667,Pemrograman Web | Jaringan Komputer Awan | Pemrograman Aplikasi Bergerak | Pemrograman Jaringan | Antar Muka & Visualisasi
+Q11,dev,tfidf,tanpa prioritas dasar,0.2000,0.7602,0.6667,Pemrograman Web | Jaringan Komputer Awan | Pemrograman Aplikasi Bergerak | Pemrograman Jaringan | Antar Muka & Visualisasi
+Q12,dev,bm25,utama,1.0000,1.0000,0.9214,Pemrograman Aplikasi Bergerak | Proyek Aplikasi Perangkat Bergerak | Integrasi Jaringan Mandiri/Mobile | Jaringan Komputer Awan | Pemrograman Jaringan
+Q12,dev,bm25,tanpa sinonim,0.6000,0.5745,0.5995,Jaringan Komputer Awan | Pemrograman Web | Pemrograman Aplikasi Bergerak | Antar Muka & Visualisasi | Data Mining
+Q12,dev,bm25,tanpa koreksi typo,1.0000,1.0000,0.9214,Pemrograman Aplikasi Bergerak | Proyek Aplikasi Perangkat Bergerak | Integrasi Jaringan Mandiri/Mobile | Jaringan Komputer Awan | Pemrograman Jaringan
+Q12,dev,bm25,tanpa pemisahan MKU,1.0000,1.0000,0.9214,Pemrograman Aplikasi Bergerak | Proyek Aplikasi Perangkat Bergerak | Integrasi Jaringan Mandiri/Mobile | Jaringan Komputer Awan | Pemrograman Jaringan
+Q12,dev,bm25,tanpa prioritas dasar,1.0000,1.0000,0.9214,Pemrograman Aplikasi Bergerak | Proyek Aplikasi Perangkat Bergerak | Integrasi Jaringan Mandiri/Mobile | Jaringan Komputer Awan | Pemrograman Jaringan
+Q12,dev,tfidf,utama,0.6000,0.8215,0.6988,Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak | Jaringan Komputer Awan | Perancangan Sistem Terbenam Mobile | Layanan Sistem & TI
+Q12,dev,tfidf,tanpa sinonim,0.4000,0.3276,0.2993,Jaringan Komputer Awan | Layanan Sistem & TI | Pemrograman Web | Antar Muka & Visualisasi | Data Raya & Pemrograman
+Q12,dev,tfidf,tanpa koreksi typo,0.6000,0.8215,0.6988,Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak | Jaringan Komputer Awan | Perancangan Sistem Terbenam Mobile | Layanan Sistem & TI
+Q12,dev,tfidf,tanpa pemisahan MKU,0.6000,0.8215,0.6988,Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak | Jaringan Komputer Awan | Perancangan Sistem Terbenam Mobile | Layanan Sistem & TI
+Q12,dev,tfidf,tanpa prioritas dasar,0.6000,0.8215,0.6988,Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak | Jaringan Komputer Awan | Perancangan Sistem Terbenam Mobile | Layanan Sistem & TI
+Q13,dev,bm25,utama,0.8000,0.9315,0.8042,Rekayasa Perangkat Lunak | Proyek Aplikasi Perangkat Bergerak | Antar Muka & Visualisasi | Layanan Sistem & TI | Interaksi Manusia & Komputer
+Q13,dev,bm25,tanpa sinonim,0.6000,0.8791,0.7500,Rekayasa Perangkat Lunak | Antar Muka & Visualisasi | Layanan Sistem & TI | Skripsi | Data Mining
+Q13,dev,bm25,tanpa koreksi typo,0.8000,0.9315,0.8042,Rekayasa Perangkat Lunak | Proyek Aplikasi Perangkat Bergerak | Antar Muka & Visualisasi | Layanan Sistem & TI | Interaksi Manusia & Komputer
+Q13,dev,bm25,tanpa pemisahan MKU,0.8000,0.9315,0.8042,Rekayasa Perangkat Lunak | Proyek Aplikasi Perangkat Bergerak | Antar Muka & Visualisasi | Layanan Sistem & TI | Interaksi Manusia & Komputer
+Q13,dev,bm25,tanpa prioritas dasar,0.8000,0.9315,0.8042,Rekayasa Perangkat Lunak | Proyek Aplikasi Perangkat Bergerak | Antar Muka & Visualisasi | Layanan Sistem & TI | Interaksi Manusia & Komputer
+Q13,dev,tfidf,utama,0.6000,0.6033,0.4417,Proyek Aplikasi Perangkat Bergerak | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Skripsi | Layanan Sistem & TI
+Q13,dev,tfidf,tanpa sinonim,0.4000,0.7019,0.4167,Rekayasa Perangkat Lunak | Skripsi | Layanan Sistem & TI | Data Mining | Pembelajaran Mesin
+Q13,dev,tfidf,tanpa koreksi typo,0.6000,0.6033,0.4417,Proyek Aplikasi Perangkat Bergerak | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Skripsi | Layanan Sistem & TI
+Q13,dev,tfidf,tanpa pemisahan MKU,0.6000,0.6033,0.4417,Proyek Aplikasi Perangkat Bergerak | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Skripsi | Layanan Sistem & TI
+Q13,dev,tfidf,tanpa prioritas dasar,0.6000,0.6033,0.4417,Proyek Aplikasi Perangkat Bergerak | Rekayasa Perangkat Lunak | Interaksi Manusia & Komputer | Skripsi | Layanan Sistem & TI
+Q14,dev,bm25,utama,0.2000,0.4770,0.3056,Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Proyek Aplikasi Perangkat Bergerak | Antar Muka & Visualisasi | Komputasi Awan
+Q14,dev,bm25,tanpa sinonim,0.2000,0.2054,0.1250,Jaringan Komputer Awan | Proyek Aplikasi Perangkat Bergerak | Antar Muka & Visualisasi | Rekayasa Perangkat Lunak | Komputasi Awan
+Q14,dev,bm25,tanpa koreksi typo,0.2000,0.4770,0.3056,Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Proyek Aplikasi Perangkat Bergerak | Antar Muka & Visualisasi | Komputasi Awan
+Q14,dev,bm25,tanpa pemisahan MKU,0.2000,0.4770,0.3000,Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Proyek Aplikasi Perangkat Bergerak | Antar Muka & Visualisasi | Komputasi Awan
+Q14,dev,bm25,tanpa prioritas dasar,0.2000,0.4770,0.3056,Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Proyek Aplikasi Perangkat Bergerak | Antar Muka & Visualisasi | Komputasi Awan
+Q14,dev,tfidf,utama,0.4000,0.7156,0.6238,Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Layanan Sistem & TI | Data Raya & Pemrograman | Proyek Aplikasi Perangkat Bergerak
+Q14,dev,tfidf,tanpa sinonim,0.2000,0.3010,0.4155,Jaringan Komputer Awan | Layanan Sistem & TI | Data Raya & Pemrograman | Proyek Aplikasi Perangkat Bergerak | Antar Muka & Visualisasi
+Q14,dev,tfidf,tanpa koreksi typo,0.4000,0.7156,0.6238,Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Layanan Sistem & TI | Data Raya & Pemrograman | Proyek Aplikasi Perangkat Bergerak
+Q14,dev,tfidf,tanpa pemisahan MKU,0.4000,0.7156,0.5104,Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Layanan Sistem & TI | Kewarganegaraan | Data Raya & Pemrograman
+Q14,dev,tfidf,tanpa prioritas dasar,0.4000,0.7156,0.6238,Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Layanan Sistem & TI | Data Raya & Pemrograman | Proyek Aplikasi Perangkat Bergerak
+Q15,dev,bm25,utama,0.4000,0.7780,0.6250,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Antar Muka & Visualisasi
+Q15,dev,bm25,tanpa sinonim,0.4000,0.6275,0.5000,Komputasi Awan | Pemrograman Web | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak | Pemrograman Jaringan
+Q15,dev,bm25,tanpa koreksi typo,0.4000,0.7780,0.6250,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Antar Muka & Visualisasi
+Q15,dev,bm25,tanpa pemisahan MKU,0.4000,0.7780,0.6250,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Antar Muka & Visualisasi
+Q15,dev,bm25,tanpa prioritas dasar,0.4000,0.7780,0.6250,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Antar Muka & Visualisasi
+Q15,dev,tfidf,utama,0.4000,0.7780,0.7250,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Antar Muka & Visualisasi
+Q15,dev,tfidf,tanpa sinonim,0.6000,0.7198,0.6500,Komputasi Awan | Pemrograman Web | Dasar Sistem Terbenam | Perancangan Jaringan Mandiri | Paradigma Sistem
+Q15,dev,tfidf,tanpa koreksi typo,0.4000,0.7780,0.7250,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Antar Muka & Visualisasi
+Q15,dev,tfidf,tanpa pemisahan MKU,0.4000,0.7780,0.7250,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Antar Muka & Visualisasi
+Q15,dev,tfidf,tanpa prioritas dasar,0.4000,0.7780,0.7250,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Antar Muka & Visualisasi
+Q16,dev,bm25,utama,0.4000,1.0000,1.0000,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Integrasi Jaringan Mandiri/Mobile
+Q16,dev,bm25,tanpa sinonim,0.2000,0.6131,0.5000,Komputasi Awan | Integrasi Jaringan Mandiri/Mobile
+Q16,dev,bm25,tanpa koreksi typo,0.4000,1.0000,1.0000,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Integrasi Jaringan Mandiri/Mobile
+Q16,dev,bm25,tanpa pemisahan MKU,0.4000,1.0000,1.0000,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Integrasi Jaringan Mandiri/Mobile
+Q16,dev,bm25,tanpa prioritas dasar,0.4000,1.0000,1.0000,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Integrasi Jaringan Mandiri/Mobile
+Q16,dev,tfidf,utama,0.4000,1.0000,1.0000,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Integrasi Jaringan Mandiri/Mobile
+Q16,dev,tfidf,tanpa sinonim,0.2000,0.6131,0.5000,Komputasi Awan | Integrasi Jaringan Mandiri/Mobile
+Q16,dev,tfidf,tanpa koreksi typo,0.4000,1.0000,1.0000,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Integrasi Jaringan Mandiri/Mobile
+Q16,dev,tfidf,tanpa pemisahan MKU,0.4000,1.0000,1.0000,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Integrasi Jaringan Mandiri/Mobile
+Q16,dev,tfidf,tanpa prioritas dasar,0.4000,1.0000,1.0000,Komputasi Awan | Jaringan Komputer Awan | Komputasi Hijau | Kecerdasan Buatan | Integrasi Jaringan Mandiri/Mobile
+Q17,dev,bm25,utama,0.2000,1.0000,1.0000,Forensik TI | Manajemen Proyek STI | Arsitektur Komunikasi Data | Struktur Data & Algoritma | Data Raya & Pemrograman
+Q17,dev,bm25,tanpa sinonim,0.2000,1.0000,1.0000,Forensik TI | Manajemen Proyek STI | Arsitektur Komunikasi Data | Struktur Data & Algoritma | Data Raya & Pemrograman
+Q17,dev,bm25,tanpa koreksi typo,0.2000,1.0000,1.0000,Forensik TI | Manajemen Proyek STI | Arsitektur Komunikasi Data | Struktur Data & Algoritma | Data Raya & Pemrograman
+Q17,dev,bm25,tanpa pemisahan MKU,0.2000,1.0000,1.0000,Forensik TI | Manajemen Proyek STI | Bahasa Inggris | Arsitektur Komunikasi Data | Struktur Data & Algoritma
+Q17,dev,bm25,tanpa prioritas dasar,0.2000,1.0000,1.0000,Forensik TI | Manajemen Proyek STI | Arsitektur Komunikasi Data | Struktur Data & Algoritma | Data Raya & Pemrograman
+Q17,dev,tfidf,utama,0.2000,1.0000,1.0000,Forensik TI | Manajemen Proyek STI | Arsitektur Komunikasi Data | Struktur Data & Algoritma | Data Raya & Pemrograman
+Q17,dev,tfidf,tanpa sinonim,0.2000,1.0000,1.0000,Forensik TI | Manajemen Proyek STI | Arsitektur Komunikasi Data | Struktur Data & Algoritma | Data Raya & Pemrograman
+Q17,dev,tfidf,tanpa koreksi typo,0.2000,1.0000,1.0000,Forensik TI | Manajemen Proyek STI | Arsitektur Komunikasi Data | Struktur Data & Algoritma | Data Raya & Pemrograman
+Q17,dev,tfidf,tanpa pemisahan MKU,0.2000,1.0000,1.0000,Forensik TI | Manajemen Proyek STI | Bahasa Inggris | Arsitektur Komunikasi Data | Struktur Data & Algoritma
+Q17,dev,tfidf,tanpa prioritas dasar,0.2000,1.0000,1.0000,Forensik TI | Manajemen Proyek STI | Arsitektur Komunikasi Data | Struktur Data & Algoritma | Data Raya & Pemrograman
+Q18,dev,bm25,utama,0.8000,0.8402,0.6000,Forensik TI | Manajemen Proyek STI | Infrastruktur Jaringan Komputer | Pemrograman Jaringan | Arsitektur Komunikasi Data
+Q18,dev,bm25,tanpa sinonim,0.6000,0.5221,0.2896,Proyek Interaksi Manusia Komputer | Infrastruktur Jaringan Komputer | Forensik TI | Proyek Jaringan Komputer | Manajemen Proyek STI
+Q18,dev,bm25,tanpa koreksi typo,0.8000,0.8402,0.6000,Forensik TI | Manajemen Proyek STI | Infrastruktur Jaringan Komputer | Pemrograman Jaringan | Arsitektur Komunikasi Data
+Q18,dev,bm25,tanpa pemisahan MKU,0.8000,0.8402,0.6000,Forensik TI | Manajemen Proyek STI | Infrastruktur Jaringan Komputer | Pemrograman Jaringan | Arsitektur Komunikasi Data
+Q18,dev,bm25,tanpa prioritas dasar,0.8000,0.8402,0.6000,Forensik TI | Manajemen Proyek STI | Infrastruktur Jaringan Komputer | Pemrograman Jaringan | Arsitektur Komunikasi Data
+Q18,dev,tfidf,utama,0.8000,0.8402,0.6972,Forensik TI | Manajemen Proyek STI | Infrastruktur Jaringan Komputer | Arsitektur Komunikasi Data | Pemrograman Jaringan
+Q18,dev,tfidf,tanpa sinonim,0.6000,0.7422,0.4479,Forensik TI | Manajemen Proyek STI | Perancangan Jaringan Mandiri | Proyek Jaringan Komputer | Proyek Interaksi Manusia Komputer
+Q18,dev,tfidf,tanpa koreksi typo,0.8000,0.8402,0.6972,Forensik TI | Manajemen Proyek STI | Infrastruktur Jaringan Komputer | Arsitektur Komunikasi Data | Pemrograman Jaringan
+Q18,dev,tfidf,tanpa pemisahan MKU,0.8000,0.8402,0.6972,Forensik TI | Manajemen Proyek STI | Infrastruktur Jaringan Komputer | Arsitektur Komunikasi Data | Pemrograman Jaringan
+Q18,dev,tfidf,tanpa prioritas dasar,0.8000,0.8402,0.6972,Forensik TI | Manajemen Proyek STI | Infrastruktur Jaringan Komputer | Arsitektur Komunikasi Data | Pemrograman Jaringan
+Q19,dev,bm25,utama,0.2000,0.6388,0.5444,Technopreneurship & Inovasi | Keamanan Siber | Tata Kelola TI | Proyek Aplikasi Perangkat Bergerak | Komputasi Awan
+Q19,dev,bm25,tanpa sinonim,0.2000,0.6388,0.5556,Technopreneurship & Inovasi | Proyek Aplikasi Perangkat Bergerak | Keamanan Siber | Tata Kelola TI | Komputasi Awan
+Q19,dev,bm25,tanpa koreksi typo,0.2000,0.6388,0.5444,Technopreneurship & Inovasi | Keamanan Siber | Tata Kelola TI | Proyek Aplikasi Perangkat Bergerak | Komputasi Awan
+Q19,dev,bm25,tanpa pemisahan MKU,0.2000,0.6388,0.5444,Technopreneurship & Inovasi | Keamanan Siber | Tata Kelola TI | Proyek Aplikasi Perangkat Bergerak | Komputasi Awan
+Q19,dev,bm25,tanpa prioritas dasar,0.2000,0.6388,0.5444,Technopreneurship & Inovasi | Keamanan Siber | Tata Kelola TI | Proyek Aplikasi Perangkat Bergerak | Komputasi Awan
+Q19,dev,tfidf,utama,0.4000,0.7763,0.6000,Technopreneurship & Inovasi | Keamanan Siber | Tata Kelola TI | Dasar Sistem & Teknologi Informasi | Komputasi Awan
+Q19,dev,tfidf,tanpa sinonim,0.4000,0.7763,0.6111,Technopreneurship & Inovasi | Keamanan Siber | Tata Kelola TI | Dasar Sistem & Teknologi Informasi | Komputasi Awan
+Q19,dev,tfidf,tanpa koreksi typo,0.4000,0.7763,0.6000,Technopreneurship & Inovasi | Keamanan Siber | Tata Kelola TI | Dasar Sistem & Teknologi Informasi | Komputasi Awan
+Q19,dev,tfidf,tanpa pemisahan MKU,0.4000,0.7763,0.6000,Technopreneurship & Inovasi | Keamanan Siber | Tata Kelola TI | Dasar Sistem & Teknologi Informasi | Komputasi Awan
+Q19,dev,tfidf,tanpa prioritas dasar,0.4000,0.7763,0.6000,Technopreneurship & Inovasi | Keamanan Siber | Tata Kelola TI | Dasar Sistem & Teknologi Informasi | Komputasi Awan
+Q20,dev,bm25,utama,0.4000,0.7019,0.6000,Technopreneurship & Inovasi | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi | Jaringan Komputer Awan | Layanan Sistem & TI
+Q20,dev,bm25,tanpa sinonim,0.4000,0.7387,0.7049,Technopreneurship & Inovasi | Dasar Sistem & Teknologi Informasi | Jaringan Komputer Awan | Layanan Sistem & TI | Metodologi Penelitian
+Q20,dev,bm25,tanpa koreksi typo,0.4000,0.7019,0.6000,Technopreneurship & Inovasi | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi | Jaringan Komputer Awan | Layanan Sistem & TI
+Q20,dev,bm25,tanpa pemisahan MKU,0.4000,0.7019,0.6000,Technopreneurship & Inovasi | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi | Jaringan Komputer Awan | Layanan Sistem & TI
+Q20,dev,bm25,tanpa prioritas dasar,0.4000,0.7019,0.6000,Technopreneurship & Inovasi | Rekayasa Perangkat Lunak | Dasar Sistem & Teknologi Informasi | Jaringan Komputer Awan | Layanan Sistem & TI
+Q20,dev,tfidf,utama,0.4000,0.7387,0.6250,Technopreneurship & Inovasi | Dasar Sistem & Teknologi Informasi | Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Layanan Sistem & TI
+Q20,dev,tfidf,tanpa sinonim,0.6000,0.8473,0.6500,Technopreneurship & Inovasi | Dasar Sistem & Teknologi Informasi | Jaringan Komputer Awan | Layanan Sistem & TI | Komputasi Hijau
+Q20,dev,tfidf,tanpa koreksi typo,0.4000,0.7387,0.6250,Technopreneurship & Inovasi | Dasar Sistem & Teknologi Informasi | Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Layanan Sistem & TI
+Q20,dev,tfidf,tanpa pemisahan MKU,0.4000,0.7387,0.6250,Technopreneurship & Inovasi | Dasar Sistem & Teknologi Informasi | Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Layanan Sistem & TI
+Q20,dev,tfidf,tanpa prioritas dasar,0.4000,0.7387,0.6250,Technopreneurship & Inovasi | Dasar Sistem & Teknologi Informasi | Rekayasa Perangkat Lunak | Jaringan Komputer Awan | Layanan Sistem & TI
+T01,test,bm25,utama,0.8000,0.8909,0.9151,Keamanan Siber | Forensik TI | Pemrograman Jaringan | Manajemen Proyek STI | Komputasi Awan
+T01,test,bm25,tanpa sinonim,0.2000,0.5065,0.2000,Keamanan Siber | Dasar Sistem & Teknologi Informasi | Perancangan Sistem Terbenam Mobile | Paradigma Sistem | Dasar Sistem Terbenam
+T01,test,bm25,tanpa koreksi typo,0.8000,0.8909,0.9151,Keamanan Siber | Forensik TI | Pemrograman Jaringan | Manajemen Proyek STI | Komputasi Awan
+T01,test,bm25,tanpa pemisahan MKU,0.8000,0.8909,0.9151,Keamanan Siber | Forensik TI | Pemrograman Jaringan | Manajemen Proyek STI | Komputasi Awan
+T01,test,bm25,tanpa prioritas dasar,0.8000,0.8909,0.9151,Keamanan Siber | Forensik TI | Pemrograman Jaringan | Manajemen Proyek STI | Komputasi Awan
+T01,test,tfidf,utama,0.8000,0.8909,0.9151,Keamanan Siber | Forensik TI | Pemrograman Jaringan | Manajemen Proyek STI | Perancangan Jaringan Mandiri
+T01,test,tfidf,tanpa sinonim,0.2000,0.5065,0.1667,Keamanan Siber | Implementasi Sistem IoT | Perancangan Sistem Terbenam Mobile | Dasar Sistem & Teknologi Informasi | Dasar Sistem Terbenam
+T01,test,tfidf,tanpa koreksi typo,0.8000,0.8909,0.9151,Keamanan Siber | Forensik TI | Pemrograman Jaringan | Manajemen Proyek STI | Perancangan Jaringan Mandiri
+T01,test,tfidf,tanpa pemisahan MKU,0.8000,0.8909,0.9151,Keamanan Siber | Forensik TI | Pemrograman Jaringan | Manajemen Proyek STI | Perancangan Jaringan Mandiri
+T01,test,tfidf,tanpa prioritas dasar,0.8000,0.8909,0.9151,Keamanan Siber | Forensik TI | Pemrograman Jaringan | Manajemen Proyek STI | Perancangan Jaringan Mandiri
+T02,test,bm25,utama,0.2000,1.0000,1.0000,Tata Kelola TI | Pemrograman Aplikasi Bergerak
+T02,test,bm25,tanpa sinonim,0.2000,1.0000,1.0000,Tata Kelola TI | Pemrograman Aplikasi Bergerak
+T02,test,bm25,tanpa koreksi typo,0.2000,1.0000,1.0000,Tata Kelola TI | Pemrograman Aplikasi Bergerak
+T02,test,bm25,tanpa pemisahan MKU,0.2000,1.0000,1.0000,Tata Kelola TI | Pemrograman Aplikasi Bergerak
+T02,test,bm25,tanpa prioritas dasar,0.2000,1.0000,1.0000,Tata Kelola TI | Pemrograman Aplikasi Bergerak
+T02,test,tfidf,utama,0.2000,1.0000,1.0000,Tata Kelola TI | Pemrograman Aplikasi Bergerak
+T02,test,tfidf,tanpa sinonim,0.2000,1.0000,1.0000,Tata Kelola TI | Pemrograman Aplikasi Bergerak
+T02,test,tfidf,tanpa koreksi typo,0.2000,1.0000,1.0000,Tata Kelola TI | Pemrograman Aplikasi Bergerak
+T02,test,tfidf,tanpa pemisahan MKU,0.2000,1.0000,1.0000,Tata Kelola TI | Pemrograman Aplikasi Bergerak
+T02,test,tfidf,tanpa prioritas dasar,0.2000,1.0000,1.0000,Tata Kelola TI | Pemrograman Aplikasi Bergerak
+T03,test,bm25,utama,0.2000,0.7602,0.6429,Bahasa Indonesia | Pancasila | Wawasan Pendidikan | Kewarganegaraan | Bahasa Inggris
+T03,test,bm25,tanpa sinonim,0.2000,0.7602,0.6429,Bahasa Indonesia | Pancasila | Wawasan Pendidikan | Kewarganegaraan | Bahasa Inggris
+T03,test,bm25,tanpa koreksi typo,0.2000,0.7602,0.6429,Bahasa Indonesia | Pancasila | Wawasan Pendidikan | Kewarganegaraan | Bahasa Inggris
+T03,test,bm25,tanpa pemisahan MKU,0.4000,1.0000,1.0000,Bahasa Indonesia | Metodologi Penelitian | Pancasila | Wawasan Pendidikan | Kewarganegaraan
+T03,test,bm25,tanpa prioritas dasar,0.2000,0.7602,0.6429,Bahasa Indonesia | Pancasila | Wawasan Pendidikan | Kewarganegaraan | Bahasa Inggris
+T03,test,tfidf,utama,0.2000,0.7602,0.6111,Bahasa Indonesia | Pancasila | Wawasan Pendidikan | Kewarganegaraan | Bahasa Inggris
+T03,test,tfidf,tanpa sinonim,0.2000,0.7602,0.6111,Bahasa Indonesia | Pancasila | Wawasan Pendidikan | Kewarganegaraan | Bahasa Inggris
+T03,test,tfidf,tanpa koreksi typo,0.2000,0.7602,0.6111,Bahasa Indonesia | Pancasila | Wawasan Pendidikan | Kewarganegaraan | Bahasa Inggris
+T03,test,tfidf,tanpa pemisahan MKU,0.2000,0.7602,0.6667,Bahasa Indonesia | Pancasila | Wawasan Pendidikan | Basis Data | Pemrograman Web
+T03,test,tfidf,tanpa prioritas dasar,0.2000,0.7602,0.6111,Bahasa Indonesia | Pancasila | Wawasan Pendidikan | Kewarganegaraan | Bahasa Inggris
+T04,test,bm25,utama,0.6000,0.6400,0.5976,Proyek Jaringan Komputer | Pemrograman Jaringan | Infrastruktur Jaringan Komputer | Arsitektur Komunikasi Data | Interaksi Manusia & Komputer
+T04,test,bm25,tanpa sinonim,0.2000,0.4367,0.2571,Proyek Jaringan Komputer | Interaksi Manusia & Komputer | Kecerdasan Buatan | Pemrograman Aplikasi Bergerak | Pemrograman Jaringan
+T04,test,bm25,tanpa koreksi typo,0.6000,0.6400,0.5976,Proyek Jaringan Komputer | Pemrograman Jaringan | Infrastruktur Jaringan Komputer | Arsitektur Komunikasi Data | Interaksi Manusia & Komputer
+T04,test,bm25,tanpa pemisahan MKU,0.6000,0.6400,0.5976,Proyek Jaringan Komputer | Pemrograman Jaringan | Infrastruktur Jaringan Komputer | Arsitektur Komunikasi Data | Interaksi Manusia & Komputer
+T04,test,bm25,tanpa prioritas dasar,0.6000,0.6400,0.5976,Proyek Jaringan Komputer | Pemrograman Jaringan | Infrastruktur Jaringan Komputer | Arsitektur Komunikasi Data | Interaksi Manusia & Komputer
+T04,test,tfidf,utama,0.6000,0.6304,0.6867,Proyek Jaringan Komputer | Interaksi Manusia & Komputer | Infrastruktur Jaringan Komputer | Pemrograman Jaringan | Arsitektur Komunikasi Data
+T04,test,tfidf,tanpa sinonim,0.4000,0.6248,0.3000,Proyek Jaringan Komputer | Interaksi Manusia & Komputer | Proyek Data dan Analisis | Manajemen Proyek STI | Proyek Interaksi Manusia Komputer
+T04,test,tfidf,tanpa koreksi typo,0.6000,0.6304,0.6867,Proyek Jaringan Komputer | Interaksi Manusia & Komputer | Infrastruktur Jaringan Komputer | Pemrograman Jaringan | Arsitektur Komunikasi Data
+T04,test,tfidf,tanpa pemisahan MKU,0.6000,0.6304,0.6867,Proyek Jaringan Komputer | Interaksi Manusia & Komputer | Infrastruktur Jaringan Komputer | Pemrograman Jaringan | Arsitektur Komunikasi Data
+T04,test,tfidf,tanpa prioritas dasar,0.6000,0.6304,0.6867,Proyek Jaringan Komputer | Interaksi Manusia & Komputer | Infrastruktur Jaringan Komputer | Pemrograman Jaringan | Arsitektur Komunikasi Data
+T05,test,bm25,utama,0.0000,,,Pemrograman Basis Data | Forensik TI | Paradigma Sistem | Statistika | Basis Data
+T05,test,bm25,tanpa sinonim,0.0000,,,Pemrograman Basis Data | Forensik TI | Paradigma Sistem | Statistika | Basis Data
+T05,test,bm25,tanpa koreksi typo,0.0000,,,Pemrograman Basis Data | Forensik TI | Paradigma Sistem | Statistika | Basis Data
+T05,test,bm25,tanpa pemisahan MKU,0.0000,,,Pemrograman Basis Data | Forensik TI | Kewarganegaraan | Paradigma Sistem | Statistika
+T05,test,bm25,tanpa prioritas dasar,0.0000,,,Pemrograman Basis Data | Forensik TI | Paradigma Sistem | Statistika | Basis Data
+T05,test,tfidf,utama,0.0000,,,Paradigma Sistem | Basis Data | Pemrograman Basis Data | Forensik TI | Tata Kelola TI
+T05,test,tfidf,tanpa sinonim,0.0000,,,Paradigma Sistem | Basis Data | Pemrograman Basis Data | Forensik TI | Tata Kelola TI
+T05,test,tfidf,tanpa koreksi typo,0.0000,,,Paradigma Sistem | Basis Data | Pemrograman Basis Data | Forensik TI | Tata Kelola TI
+T05,test,tfidf,tanpa pemisahan MKU,0.0000,,,Paradigma Sistem | Basis Data | Pemrograman Basis Data | Forensik TI | Tata Kelola TI
+T05,test,tfidf,tanpa prioritas dasar,0.0000,,,Paradigma Sistem | Basis Data | Pemrograman Basis Data | Forensik TI | Tata Kelola TI
+T06,test,bm25,utama,0.8000,0.9682,0.8875,Wawasan Pendidikan | Kewarganegaraan | Bahasa Indonesia | Pancasila | Pendidikan Agama
+T06,test,bm25,tanpa sinonim,0.8000,0.9682,0.8875,Wawasan Pendidikan | Kewarganegaraan | Bahasa Indonesia | Pancasila | Pendidikan Agama
+T06,test,bm25,tanpa koreksi typo,0.8000,0.9682,0.8875,Wawasan Pendidikan | Kewarganegaraan | Bahasa Indonesia | Pancasila | Pendidikan Agama
+T06,test,bm25,tanpa pemisahan MKU,0.6000,0.8473,0.8167,Wawasan Pendidikan | Kewarganegaraan | Technopreneurship & Inovasi | Bahasa Indonesia | Pancasila
+T06,test,bm25,tanpa prioritas dasar,0.8000,0.9682,0.8875,Wawasan Pendidikan | Kewarganegaraan | Bahasa Indonesia | Pancasila | Pendidikan Agama
+T06,test,tfidf,utama,0.8000,0.9682,0.8875,Wawasan Pendidikan | Kewarganegaraan | Bahasa Indonesia | Pancasila | Pendidikan Agama
+T06,test,tfidf,tanpa sinonim,0.8000,0.9682,0.8875,Wawasan Pendidikan | Kewarganegaraan | Bahasa Indonesia | Pancasila | Pendidikan Agama
+T06,test,tfidf,tanpa koreksi typo,0.8000,0.9682,0.8875,Wawasan Pendidikan | Kewarganegaraan | Bahasa Indonesia | Pancasila | Pendidikan Agama
+T06,test,tfidf,tanpa pemisahan MKU,0.6000,0.8473,0.8167,Wawasan Pendidikan | Kewarganegaraan | Technopreneurship & Inovasi | Bahasa Indonesia | Pancasila
+T06,test,tfidf,tanpa prioritas dasar,0.8000,0.9682,0.8875,Wawasan Pendidikan | Kewarganegaraan | Bahasa Indonesia | Pancasila | Pendidikan Agama
+T07,test,bm25,utama,0.2000,0.4770,0.3964,Statistika | Rekayasa Perangkat Lunak | Etika dan Profesionalisme | Interaksi Manusia & Komputer | Pemrograman Basis Data
+T07,test,bm25,tanpa sinonim,0.2000,0.4770,0.3964,Statistika | Rekayasa Perangkat Lunak | Etika dan Profesionalisme | Interaksi Manusia & Komputer | Pemrograman Basis Data
+T07,test,bm25,tanpa koreksi typo,0.2000,0.4770,0.3964,Statistika | Rekayasa Perangkat Lunak | Etika dan Profesionalisme | Interaksi Manusia & Komputer | Pemrograman Basis Data
+T07,test,bm25,tanpa pemisahan MKU,0.2000,0.4770,0.3056,Statistika | Rekayasa Perangkat Lunak | Etika dan Profesionalisme | Interaksi Manusia & Komputer | Pemrograman Basis Data
+T07,test,bm25,tanpa prioritas dasar,0.2000,0.4770,0.3964,Statistika | Rekayasa Perangkat Lunak | Etika dan Profesionalisme | Interaksi Manusia & Komputer | Pemrograman Basis Data
+T07,test,tfidf,utama,0.2000,0.4770,0.3875,Statistika | Rekayasa Perangkat Lunak | Etika dan Profesionalisme | Proyek Interaksi Manusia Komputer | Temu Kembali Informasi
+T07,test,tfidf,tanpa sinonim,0.2000,0.4770,0.3875,Statistika | Rekayasa Perangkat Lunak | Etika dan Profesionalisme | Proyek Interaksi Manusia Komputer | Temu Kembali Informasi
+T07,test,tfidf,tanpa koreksi typo,0.2000,0.4770,0.3875,Statistika | Rekayasa Perangkat Lunak | Etika dan Profesionalisme | Proyek Interaksi Manusia Komputer | Temu Kembali Informasi
+T07,test,tfidf,tanpa pemisahan MKU,0.2000,0.4770,0.2500,Statistika | Rekayasa Perangkat Lunak | Etika dan Profesionalisme | Proyek Interaksi Manusia Komputer | Temu Kembali Informasi
+T07,test,tfidf,tanpa prioritas dasar,0.2000,0.4770,0.3875,Statistika | Rekayasa Perangkat Lunak | Etika dan Profesionalisme | Proyek Interaksi Manusia Komputer | Temu Kembali Informasi
+T08,test,bm25,utama,1.0000,1.0000,0.8367,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
+T08,test,bm25,tanpa sinonim,1.0000,0.9864,0.7143,Antar Muka & Visualisasi | Proyek Interaksi Manusia Komputer | Proyek Aplikasi Perangkat Bergerak | Interaksi Manusia & Komputer | Pemrograman Aplikasi Bergerak
+T08,test,bm25,tanpa koreksi typo,1.0000,1.0000,0.8367,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
+T08,test,bm25,tanpa pemisahan MKU,1.0000,1.0000,0.8367,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
+T08,test,bm25,tanpa prioritas dasar,1.0000,1.0000,0.8367,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
+T08,test,tfidf,utama,1.0000,1.0000,0.9683,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
+T08,test,tfidf,tanpa sinonim,1.0000,0.9864,0.9617,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Proyek Aplikasi Perangkat Bergerak | Interaksi Manusia & Komputer | Rekayasa Perangkat Lunak
+T08,test,tfidf,tanpa koreksi typo,1.0000,1.0000,0.9683,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
+T08,test,tfidf,tanpa pemisahan MKU,1.0000,1.0000,0.9683,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
+T08,test,tfidf,tanpa prioritas dasar,1.0000,1.0000,0.9683,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
+T09,test,bm25,utama,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T09,test,bm25,tanpa sinonim,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T09,test,bm25,tanpa koreksi typo,0.2000,1.0000,1.0000,Struktur Data & Algoritma
+T09,test,bm25,tanpa pemisahan MKU,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T09,test,bm25,tanpa prioritas dasar,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T09,test,tfidf,utama,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T09,test,tfidf,tanpa sinonim,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T09,test,tfidf,tanpa koreksi typo,0.2000,1.0000,1.0000,Struktur Data & Algoritma
+T09,test,tfidf,tanpa pemisahan MKU,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T09,test,tfidf,tanpa prioritas dasar,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T10,test,bm25,utama,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Proyek Aplikasi Perangkat Bergerak
+T10,test,bm25,tanpa sinonim,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Proyek Aplikasi Perangkat Bergerak
+T10,test,bm25,tanpa koreksi typo,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Proyek Aplikasi Perangkat Bergerak
+T10,test,bm25,tanpa pemisahan MKU,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Proyek Aplikasi Perangkat Bergerak
+T10,test,bm25,tanpa prioritas dasar,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Proyek Aplikasi Perangkat Bergerak
+T10,test,tfidf,utama,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Jaringan Komputer Awan
+T10,test,tfidf,tanpa sinonim,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Jaringan Komputer Awan
+T10,test,tfidf,tanpa koreksi typo,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Jaringan Komputer Awan
+T10,test,tfidf,tanpa pemisahan MKU,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Jaringan Komputer Awan
+T10,test,tfidf,tanpa prioritas dasar,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Jaringan Komputer Awan

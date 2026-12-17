@@ -1,7 +1,9 @@
 {% extends "base.html" %}
+{% block title %}Halaman tidak ditemukan - Cari MK STI{% endblock %}
 {% block body %}
-<main class="wrap detail">
-  <h1>Halaman tidak ditemukan</h1>
-  <p>Mata kuliah yang dicari tidak ada. <a href="{{ url_for('home') }}">Kembali ke pencarian</a>.</p>
-</main>
+<div class="lost">
+  <h1>Halaman ini tidak ada</h1>
+  <p>Mungkin tautannya salah ketik, atau nomor mata kuliahnya tidak ada di data.</p>
+  <p><a href="{{ url_for('home') }}">Kembali ke pencarian</a></p>
+</div>
 {% endblock %}

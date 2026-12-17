@@ -23,6 +23,7 @@ Kategori penyebab yang dipakai:
 | "kecerdasan buatan" | Stemming | "buatan" -> "buat" sama dengan "membuat" | `NO_STEM` | | |
 | Q03 clustering | Kosakata beda | "mengelompokkan pelanggan" vs "clustering" di RPS | Sinonim; BM25 benar, TF-IDF masih Layanan Sistem & TI di posisi 1 | | |
 | Q04 market basket | Kosakata beda | "dibeli bersamaan" vs "association rules" | Sinonim; kedua model sekarang Data Mining di posisi 1 | | |
+| "saya mau belajar coding" (pengamatan pengguna, juga ditanyakan saat checkpoint 2) | Kosakata beda + Data | Sinonim coding -> pemrograman/programming/algoritma mengenai banyak RPS, sedangkan deskripsi RPS Dasar Pemrograman salah ketik "permograman" sehingga kata itu tidak cocok. Data dan Analisis (semester 6) di posisi 1 kedua model, Dasar Pemrograman di posisi 5 | Typo data dan sinonim tidak diubah. Ditambah aturan umum prioritas MK dasar untuk kueri pendek yang tidak menyebut nama MK (lihat catatan_tuning.md). Dasar Pemrograman sekarang di posisi 1 kedua model | | |
 | "how to learn machine learning" | Kosakata beda | Frasa Inggris, "learning" muncul di banyak RPS ("problem based learning") | Sinonim frasa + stopword Inggris; Pembelajaran Mesin di posisi 1 | | |
 
 ## Kasus dari kueri test dan latihan (tidak dipakai untuk tuning)

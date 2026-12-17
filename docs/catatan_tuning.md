@@ -72,7 +72,75 @@ dll.) sebelum kueri test ditulis.
 | Normalisasi skor tampilan | skor / skor teratas (0-1) | Skor BM25 (tak terbatas) dan cosine (0-1) bisa dilihat berdampingan |
 | Mata kuliah serupa memakai field nama, deskripsi, CPMK saja | `SIMILAR_FIELDS` | Dengan `pokok_bahasan`, Keamanan Siber "mirip" Proyek Data dan Analisis (cosine 0.74) hanya karena template RPS kosongnya sama |
 | Blok MKU di atas bila skor MKU teratas > skor prodi teratas | `src/search.py` | Ditemukan dari kueri **test** T06 ("hakikat pendidikan ..."): Wawasan Pendidikan skornya 3x skor prodi teratas tapi tampil di bawah blok prodi karena kueri tidak memuat kata kunci MKU. Ini perbaikan logika urutan blok, bukan sinonim atau parameter, tapi tetap dicatat karena asalnya dari set test. Kalau kelompok ingin set test benar-benar bersih, kembalikan baris `mku_first` ke versi lama (hanya `explicit_mku`) |
+| Prioritas MK dasar untuk kueri umum | `BASIC_PRIORITY`, `BASIC_MAX_TERMS = 2`, `BASIC_MIN_RATIO = 0.5`, `BASIC_PREREQ_RATIO = 0.75` (`config.py`), `basic_first` dan `is_broad_query` di `src/search.py` | Lihat subbagian "Prioritas mata kuliah dasar" di bawah |
 | Bobot field, k1, b | belum diubah (3/2/2/1, k1 = 1.5, b = 0.75) | Tuning butuh label relevansi set dev. Akan dilakukan setelah lembar penilaian diisi |
+
+### Prioritas mata kuliah dasar (ditambahkan 17 Desember 2026)
+
+Asal: pengamatan pengguna (anggota kelompok), **bukan** dari kueri uji. Kueri
+"saya mau belajar coding" menaruh Data dan Analisis (Data Science & Analytics) (semester 6)
+di posisi 1 pada BM25 dan TF-IDF, sedangkan Dasar Pemrograman (semester 2) baru di posisi 5.
+Pertanyaan serupa muncul saat checkpoint 2, ketika Seminar Proposal Skripsi ikut muncul di
+atas untuk kueri sejenis. Penyebabnya: sinonim coding -> pemrograman/programming/algoritma
+mengenai banyak RPS, dan deskripsi RPS Dasar Pemrograman salah ketik ("permograman"). Typo
+di data dan sinonim **tidak** diubah untuk kasus ini.
+
+Aturan akhir (berlaku umum, tidak ada kueri atau MK yang di-hardcode):
+1. Kueri **umum** bila sesudah stopword kueri (tanpa sinonim) tersisa paling banyak 2 term
+   inti dan kueri tidak memuat nama lengkap suatu MK. "saya mau belajar coding" -> [coding]
+   umum; "data mining" (nama MK) dan "cara normalisasi tabel database" (lebih dari 2 term)
+   tidak. Kueri yang tidak umum tidak diubah urutannya.
+2. Di tiap blok (prodi dan MKU), MK dengan skor >= 0.5 x skor teratas blok dianggap relevan.
+   MK di bawah ambang tetap urut skor di belakang.
+3. Di antara yang relevan, MK berawalan "Dasar"/"Pengantar" naik ke depan (sisanya tetap urut
+   skor).
+4. Bila MK relevan punya prasyarat di `data/prasyarat.csv` (resmi maupun disarankan) yang
+   skornya >= 0.75 x skor teratas, prasyarat itu ditaruh tepat sebelum MK tersebut.
+5. Langkah 3 dan 4 hanya berlaku untuk MK yang mencakup semua topik kueri yang dicakup MK
+   teratas blok. Tiap kata inti kueri = satu topik beserta sinonimnya; kata yang dipakai
+   bersama beberapa topik dibuang, dan cakupan dicek di nama, deskripsi, dan CPMK (bukan
+   pokok bahasan, karena banyak teks template RPS).
+6. Skor tidak diubah, hanya urutan. Web menampilkan catatan bila urutan berubah.
+
+Langkah 5 ditambahkan setelah pengujian manual oleh anggota kelompok: "saya mau belajar
+coding buat website" menaruh Dasar Pemrograman di atas Pemrograman Web, padahal hanya
+Pemrograman Web yang memuat kedua topik (coding dan website). Dua hal ditemukan saat
+memperbaikinya: sinonim "website" memuat "pemrograman" (sehingga semua MK pemrograman tampak
+mencakup topik website), dan kata "website" muncul 5 kali di pokok bahasan RPS Dasar
+Pemrograman. Setelah langkah 5, Pemrograman Web di posisi 1 kedua model, dan kueri evaluasi
+serta latihan tetap tidak berubah (0 / 30, 0 / 20).
+
+Varian yang dicoba sebelum memilih aturan di atas (diukur sebagai jumlah kueri yang top-5-nya
+berubah dibanding tanpa aturan, 30 kueri evaluasi dan 20 kueri latihan, BM25 / TF-IDF):
+
+| Varian | Eval berubah | Latihan berubah | Catatan |
+|---|---|---|---|
+| V1: semua kueri tanpa nama MK, urut "Dasar" lalu semester terendah | 13 / 8 | 4 / 4 | Versi pertama. Banyak top-1 memburuk: Q10 Pemrograman Web -> Dasar Elektronika, T01 Keamanan Siber -> Forensik TI, "kemanan informasi" -> Perancangan Jaringan Mandiri. Ditolak |
+| V4: hanya kueri pendek, hanya awalan "Dasar" | 0 / 0 | 0 / 0 | Memperbaiki "coding", tapi "belajar database" tetap Pemrograman Basis Data di atas Basis Data (BM25) |
+| V5: V4 + prasyarat (ambang 0.5) | 0 / 0 | 0 / 0 | "kemanan informasi" BM25 jadi Forensik TI di posisi 1, karena Forensik TI prasyarat disarankan Keamanan Siber dengan skor 0.66 |
+| Akhir: V4 + prasyarat dengan ambang 0.75, prasyarat ditaruh tepat sebelum MK lanjutannya | 0 / 0 | 0 / 0 | Dipilih |
+
+Ambang 0.5 dan 0.75 serta batas 2 term dipilih dengan melihat kueri contoh di atas dan
+syarat "kueri evaluasi tidak berubah". Ini termasuk tuning setelah melihat hasil, jadi
+dicatat di sini. Tidak ada kueri test yang dipakai untuk memilih varian selain sebagai
+pengecekan bahwa hasilnya tidak berubah.
+
+Hasil aturan akhir (posisi 1-2, BM25 / TF-IDF):
+- "saya mau belajar coding": Dasar Pemrograman di posisi 1 kedua model (sebelumnya Data dan
+  Analisis; Dasar Pemrograman di posisi 5).
+- "belajar database", "belajar SQL": Basis Data lalu Pemrograman Basis Data di kedua model.
+- "pengen bisa bikin aplikasi android": Pemrograman Aplikasi Bergerak lalu Proyek Aplikasi
+  Perangkat Bergerak (prasyarat resmi RPS).
+- "saya mau belajar coding buat website": Pemrograman Web tetap di posisi 1.
+- "kemanan informasi", "AI", "pancasila", "cloud computing": tidak berubah.
+- "keamanan jaringan" TF-IDF: Forensik TI lalu Keamanan Siber (sebelumnya Keamanan Siber di
+  posisi 1). Konsekuensi aturan: Forensik TI prasyarat disarankan Keamanan Siber dengan skor
+  0.83.
+
+Keterbatasan: semua kueri evaluasi lebih panjang dari 2 term inti, jadi ablation
+"tanpa prioritas dasar" di `evaluate.py` akan memberi angka yang sama dengan konfigurasi
+utama. Efek aturan ini belum terukur dengan P@5/nDCG@5; untuk mengukurnya perlu kueri
+evaluasi pendek tambahan yang dinilai manusia.
 
 ## 5. Sebelum / sesudah (top-1, kueri dev)
 

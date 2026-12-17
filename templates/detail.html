@@ -1,84 +1,112 @@
 {% extends "base.html" %}
-{% block title %}{{ doc.nama }} - Cari Mata Kuliah STI{% endblock %}
+{% from "_ui.html" import icon, meta %}
+{% block title %}{{ doc.nama }} - Cari MK STI{% endblock %}
+{% block page %}page-detail{% endblock %}
 
-{% macro mklink(d) -%}
-<a href="{{ url_for('detail', doc_id=d.id, q=q) }}">{{ d.nama }}</a>{% if d.semester %} <span class="note">(semester {{ d.semester }})</span>{% endif %}
+{% block barsearch %}
+<form class="bar-search" action="{{ url_for('home') }}" method="get" role="search">
+  <div class="search">
+    {{ icon('search') }}
+    <label class="sr-only" for="q">Cari mata kuliah</label>
+    <input id="q" name="q" type="search" value="{{ q }}" autocomplete="off" placeholder="Cari mata kuliah lain…">
+    <button class="btn" type="submit">Cari</button>
+  </div>
+</form>
+{% endblock %}
+
+{% macro mklink(d, note=none) -%}
+<a href="{{ url_for('detail', doc_id=d.id, q=q) }}">{{ d.nama }}</a>
+<span class="sub">{{ 'Semester ' ~ d.semester if d.semester else 'Pilihan, tanpa semester' }}{% if note %} &middot; {{ note }}{% endif %}</span>
 {%- endmacro %}
 
 {% block body %}
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="{{ url_for('home') }}">Cari Mata Kuliah STI</a>
-    <form action="{{ url_for('home') }}" method="get" role="search" style="margin-top:.8rem">
-      <div class="searchbar">
-        <input name="q" type="search" value="{{ q }}" placeholder="Cari mata kuliah lain" aria-label="Cari mata kuliah lain">
-        <button class="btn" type="submit">Cari</button>
-      </div>
-    </form>
+<div class="detail">
+  {% if q %}<a class="back" href="{{ url_for('home', q=q) }}">{{ icon('back') }}Kembali ke hasil &ldquo;{{ q }}&rdquo;</a>
+  {% else %}<a class="back" href="{{ url_for('home') }}">{{ icon('back') }}Kembali ke pencarian</a>{% endif %}
+
+  <header class="detail-head">
+    <h1>{{ doc.nama }}</h1>
+    {{ meta(doc, jenis) }}
+  </header>
+
+  <div class="detail-grid">
+    <article class="prose">
+      <section aria-labelledby="h-desk">
+        <h2 id="h-desk">Deskripsi</h2>
+        {% if doc.deskripsi %}<p class="lead">{{ doc.deskripsi|hl(terms) }}</p>
+          {% if doc.sumber_deskripsi == 'pedoman' %}<p class="note">Deskripsi ini diambil dari Pedoman Akademik FT 2024/2025 karena tidak tertulis di RPS.</p>{% endif %}
+        {% else %}<p class="note">Deskripsi tidak tertulis di RPS mata kuliah ini, dan juga tidak ada di Pedoman Akademik.</p>{% endif %}
+        {% if doc.catatan %}<p class="note">{{ doc.catatan }}</p>{% endif %}
+      </section>
+
+      <section aria-labelledby="h-cpmk">
+        <h2 id="h-cpmk">Capaian pembelajaran (CPMK)</h2>
+        {% if cpmk %}<ol>{% for c in cpmk %}<li>{{ c|hl(terms) }}</li>{% endfor %}</ol>
+        {% else %}<p class="note">CPMK tidak berhasil diambil dari RPS mata kuliah ini.</p>{% endif %}
+      </section>
+
+      <section aria-labelledby="h-pokok">
+        <h2 id="h-pokok">Pokok bahasan</h2>
+        {% if doc.pokok_bahasan %}
+        <details class="raw">
+          <summary>{{ icon('chevron')|replace('class="ico"', 'class="ico chev"')|safe }}Tampilkan pokok bahasan</summary>
+          <p class="note">Teks mentah dari tabel rencana mingguan RPS, dipotong di 4000 karakter.</p>
+          <pre>{{ doc.pokok_bahasan|hl(terms) }}</pre>
+        </details>
+        {% else %}<p class="note">Pokok bahasan tidak berhasil diambil dari RPS mata kuliah ini.</p>{% endif %}
+      </section>
+
+      <section aria-labelledby="h-sumber">
+        <h2 id="h-sumber">Sumber</h2>
+        <p class="note">{{ doc.sumber }}{% if doc.sumber_lain %}; digabung dengan {{ doc.sumber_lain|join('; ') }}{% endif %}</p>
+      </section>
+    </article>
+
+    <aside class="aside" aria-label="Ringkasan dan mata kuliah terkait">
+      <section aria-labelledby="h-info">
+        <h2 id="h-info">Ringkasan</h2>
+        <dl class="facts">
+          <dt>Kode</dt><dd>{{ doc.kode or 'Belum ada' }}</dd>
+          <dt>Semester</dt><dd>{{ doc.semester or 'Tanpa semester' }}</dd>
+          <dt>SKS</dt><dd>{{ doc.sks or 'Belum ada' }}</dd>
+          <dt>Jenis</dt><dd>{{ jenis[doc.kategori] }}</dd>
+          {% if rumpun %}<dt>Bidang</dt><dd>{{ rumpun }}</dd>{% endif %}
+        </dl>
+      </section>
+
+      <section id="urutan" aria-labelledby="h-urutan">
+        <h2 id="h-urutan">Urutan belajar</h2>
+        {% if path.prasyarat %}
+        <h3>Ambil dulu</h3>
+        <ul>
+          {% for r in path.prasyarat %}{% set d = engine.doc(r.prasyarat) %}
+          <li>{{ mklink(d) }}
+            {% if r.jenis == 'resmi (RPS)' %}<span class="tag tag-resmi">Prasyarat resmi (RPS)</span>
+            {% else %}<span class="tag tag-saran">Disarankan, dari urutan semester</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if path.lanjutan %}
+        <h3>Setelah ini bisa lanjut ke</h3>
+        <ul>{% for r in path.lanjutan %}<li>{{ mklink(engine.doc(r.mk), 'resmi (RPS)' if r.jenis == 'resmi (RPS)' else 'disarankan') }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if path.mirip_awal %}
+        <h3>Mirip isinya, dari semester lebih awal</h3>
+        <ul>{% for did, s in path.mirip_awal %}<li>{{ mklink(engine.doc(did), 'bukan prasyarat') }}</li>{% endfor %}</ul>
+        {% endif %}
+        {% if not path.prasyarat and not path.lanjutan and not path.mirip_awal %}
+        <p class="note">RPS tidak mencantumkan prasyarat, dan tidak ada saran urutan untuk mata kuliah ini.</p>
+        {% endif %}
+      </section>
+
+      <section id="serupa" aria-labelledby="h-serupa">
+        <h2 id="h-serupa">Mata kuliah serupa</h2>
+        {% if similar %}
+        <ol>{% for d, s in similar %}<li>{{ mklink(d, 'kemiripan ' ~ ('%.2f'|format(s)).replace('.', ',')) }}</li>{% endfor %}</ol>
+        <p class="note">Kemiripan dihitung dengan cosine antar vektor TF-IDF (nama, deskripsi, CPMK).</p>
+        {% else %}<p class="note">Isi RPS terlalu sedikit untuk mencari mata kuliah serupa.</p>{% endif %}
+      </section>
+    </aside>
   </div>
-</header>
-
-<main class="wrap detail">
-  {% if q %}<a class="back" href="{{ url_for('home', q=q) }}">Kembali ke hasil "{{ q }}"</a>{% else %}<a class="back" href="{{ url_for('home') }}">Kembali ke pencarian</a>{% endif %}
-  <h1>{{ doc.nama }}</h1>
-  <div class="meta">
-    {% if doc.kode %}<span class="badge">{{ doc.kode }}</span>{% endif %}
-    {% if doc.semester %}<span class="badge">Semester {{ doc.semester }}</span>{% endif %}
-    {% if doc.sks %}<span class="badge">{{ doc.sks }} SKS</span>{% endif %}
-    <span class="badge {{ 'mku' if doc.kategori == 'mku' }}">{{ {'mku': 'MKU', 'prodi': 'Prodi', 'pilihan': 'Pilihan'}[doc.kategori] }}</span>
-  </div>
-  {% if doc.catatan %}<p class="note">{{ doc.catatan }}</p>{% endif %}
-
-  <section>
-    <h2>Deskripsi</h2>
-    {% if doc.deskripsi %}<p class="lead">{{ doc.deskripsi|hl(terms) }}</p>
-    {% if doc.sumber_deskripsi == 'pedoman' %}<p class="note">Deskripsi diambil dari Pedoman Akademik FT 2024/2025 karena tidak tertulis di RPS.</p>{% endif %}
-    {% else %}<p class="note">Deskripsi tidak tertulis di RPS mata kuliah ini.</p>{% endif %}
-  </section>
-
-  <section>
-    <h2>Capaian pembelajaran (CPMK)</h2>
-    {% if cpmk %}<ol>{% for c in cpmk %}<li>{{ c|hl(terms) }}</li>{% endfor %}</ol>
-    {% else %}<p class="note">CPMK tidak berhasil diambil dari RPS mata kuliah ini.</p>{% endif %}
-  </section>
-
-  <div class="twocol">
-    <section id="urutan">
-      <h2>Urutan belajar</h2>
-      {% if path.prasyarat %}
-      <p class="note">Ambil dulu:</p>
-      <ul class="path">
-        {% for r in path.prasyarat %}{% set d = engine.doc(r.prasyarat) %}
-        <li>{{ mklink(d) }}
-          <span class="badge {{ 'resmi' if r.jenis == 'resmi (RPS)' }}">{{ 'Prasyarat resmi (RPS)' if r.jenis == 'resmi (RPS)' else 'Disarankan (urutan semester)' }}</span>
-          <span class="src">{{ r.sumber }}</span></li>
-        {% endfor %}
-      </ul>
-      {% else %}<p class="note">RPS tidak mencantumkan prasyarat, dan tidak ada saran urutan untuk mata kuliah ini.</p>{% endif %}
-
-      {% if path.mirip_awal %}
-      <p class="note">Mirip isinya, dari semester lebih awal (bukan prasyarat):</p>
-      <ul>{% for did, s in path.mirip_awal %}<li>{{ mklink(engine.doc(did)) }}</li>{% endfor %}</ul>
-      {% endif %}
-
-      {% if path.lanjutan %}
-      <p class="note">Setelah ini bisa lanjut ke:</p>
-      <ul>{% for r in path.lanjutan %}<li>{{ mklink(engine.doc(r.mk)) }} <span class="note">({{ 'resmi' if r.jenis == 'resmi (RPS)' else 'disarankan' }})</span></li>{% endfor %}</ul>
-      {% endif %}
-    </section>
-
-    <section id="serupa">
-      <h2>Mata kuliah serupa</h2>
-      {% if similar %}
-      <ol>{% for d, s in similar %}<li>{{ mklink(d) }} <span class="note">kemiripan {{ '%.2f'|format(s) }}</span></li>{% endfor %}</ol>
-      <p class="note">Kemiripan = cosine antar vektor TF-IDF (nama, deskripsi, CPMK).</p>
-      {% else %}<p class="note">Isi RPS terlalu sedikit untuk mencari mata kuliah serupa.</p>{% endif %}
-    </section>
-  </div>
-
-  <section>
-    <h2>Sumber</h2>
-    <p class="note">{{ doc.sumber }}{% if doc.sumber_lain %}; digabung dengan {{ doc.sumber_lain|join('; ') }}{% endif %}</p>
-  </section>
-</main>
+</div>
 {% endblock %}

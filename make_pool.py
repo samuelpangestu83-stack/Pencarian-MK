@@ -2,7 +2,8 @@
 
 Per kueri di data/queries.csv:
 - top-10 BM25 dan TF-IDF (konfigurasi utama), ditambah
-- top-5 tiap varian ablation (tanpa sinonim, tanpa koreksi typo, tanpa pemisahan MKU),
+- top-5 tiap varian ablation (tanpa sinonim, tanpa koreksi typo, tanpa pemisahan MKU,
+  tanpa prioritas MK dasar),
 digabung tanpa duplikat, diacak, dan model/peringkat disembunyikan.
 
 Kolom nilai dikosongkan dan diisi oleh dua penilai (manusia) dengan skala:
@@ -28,6 +29,7 @@ VARIANTS = [
     ("tanpa_sinonim", {"use_synonyms": False}, 5),
     ("tanpa_typo", {"use_typo": False}, 5),
     ("tanpa_pisah_mku", {"split_mku": False}, 5),
+    ("tanpa_prioritas_dasar", {"use_basic": False}, 5),
 ]
 
 

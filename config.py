@@ -21,6 +21,21 @@ TYPO_MIN_LEN = 4
 # Blok MKU ditampilkan bila skor MKU teratas >= rasio ini x skor prodi teratas.
 MKU_SHOW_RATIO = 0.5
 
+# Prioritas mata kuliah dasar, hanya untuk kueri umum: paling banyak BASIC_MAX_TERMS term
+# inti dan tidak menyebut nama MK lengkap ("saya mau belajar coding" -> [coding]).
+# - MK dengan skor >= BASIC_MIN_RATIO x skor teratas blok dianggap relevan.
+# - Hanya MK yang mencakup semua topik kueri yang dicakup MK teratas boleh dipindah
+#   ("coding buat website": Pemrograman Web tetap di atas Dasar Pemrograman).
+# - Di antara yang relevan, MK berawalan "Dasar"/"Pengantar" naik ke depan.
+# - Prasyarat (data/prasyarat.csv) dengan skor >= BASIC_PREREQ_RATIO x skor teratas
+#   ditaruh tepat sebelum MK lanjutannya.
+# Nilai dipilih setelah membandingkan beberapa varian (lihat docs/catatan_tuning.md).
+# Dievaluasi sebagai ablation "tanpa prioritas dasar".
+BASIC_PRIORITY = True
+BASIC_MAX_TERMS = 2
+BASIC_MIN_RATIO = 0.5
+BASIC_PREREQ_RATIO = 0.75
+
 # Field untuk "mata kuliah serupa". pokok_bahasan tidak dipakai karena banyak berisi
 # teks template RPS yang sama, sehingga dokumen yang tidak berhubungan tampak mirip.
 SIMILAR_FIELDS = ["nama", "deskripsi", "cpmk"]

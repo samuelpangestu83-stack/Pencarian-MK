@@ -30,6 +30,12 @@ python run_queries.py                           # 50 kueri -> hasil_query.md
   title boost, dan pilihan field (nama, deskripsi, CPMK, pokok bahasan).
 - **Blok terpisah** untuk mata kuliah prodi dan MKU. MKU tetap muncul bila dicari
   ("pancasila") tanpa mencampuri pencarian topik prodi ("keamanan jaringan").
+- **Prioritas mata kuliah dasar** untuk kueri umum (paling banyak 2 term inti dan tidak
+  menyebut nama MK, misalnya "saya mau belajar coding"). Di antara MK yang skornya >= 0.5 x
+  skor teratas dan mencakup semua topik kueri yang dicakup MK teratas, MK berawalan
+  "Dasar"/"Pengantar" naik ke depan, dan prasyarat yang skornya
+  juga tinggi (>= 0.75 x skor teratas) ditaruh tepat sebelum MK lanjutannya. Skor tidak
+  berubah. Bisa dimatikan lewat `BASIC_PRIORITY` di `config.py`.
 - **Mata kuliah serupa**: cosine antar vektor TF-IDF dokumen.
 - **Urutan belajar**: prasyarat dari `data/prasyarat.csv` dengan label sumber
   ("resmi (RPS)" bila tertulis di RPS, "disarankan (urutan semester)" bila disimpulkan dari
@@ -95,7 +101,7 @@ docs/                   catatan tuning dan analisis kegagalan
    diskusikan dan isi kolom `nilai_final`.
 3. `python evaluate.py` -> `eval/hasil_evaluasi.md` dan `eval/hasil_per_kueri.csv`:
    P@5, nDCG@5, MAP per model dan per set (dev/test), Cohen's kappa, ablation (tanpa
-   sinonim, tanpa koreksi typo, tanpa pemisahan MKU).
+   sinonim, tanpa koreksi typo, tanpa pemisahan MKU, tanpa prioritas dasar).
 
 Kueri test (T01-T10) ditulis dari mata kuliah yang diambil acak (`eval/sampel_kueri.py`,
 seed 42) dan tidak dipakai untuk menyusun sinonim atau tuning. Perubahan dan alasannya

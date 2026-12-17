@@ -1,0 +1,32 @@
+{
+  "_catatan": "Pengelompokan manual oleh Kelompok 5 untuk menu 'Jelajah per bidang'. Hanya untuk tampilan, tidak dipakai dalam ranking. Satu mata kuliah masuk satu rumpun.",
+  "rumpun": [
+    {"slug": "data-ai", "nama": "Data & Kecerdasan Buatan", "mk": [
+      "Basis Data", "Statistika", "Data Raya & Pemrograman", "Kecerdasan Buatan",
+      "Pemrograman Basis Data", "Data Mining", "Pembelajaran Mesin", "Pengolahan Citra",
+      "Temu Kembali Informasi", "Data dan Analisis (Data Science & Analytics)", "Komputer Visi",
+      "Proyek Data dan Analisis"]},
+    {"slug": "jaringan-keamanan", "nama": "Jaringan & Keamanan", "mk": [
+      "Arsitektur Komunikasi Data", "Infrastruktur Jaringan Komputer", "Pemrograman Jaringan",
+      "Perancangan Jaringan Mandiri", "Integrasi Jaringan Mandiri/Mobile", "Komputasi Awan",
+      "Jaringan Komputer Awan", "Proyek Jaringan Komputer", "Forensik TI", "Keamanan Siber"]},
+    {"slug": "sistem-informasi", "nama": "Sistem Informasi & Manajemen TI", "mk": [
+      "Dasar Sistem & Teknologi Informasi", "Layanan Sistem & TI", "Tata Kelola TI",
+      "Paradigma Sistem", "Manajemen Proyek STI", "Komputasi Hijau", "Technopreneurship & Inovasi"]},
+    {"slug": "pemrograman-rpl", "nama": "Pemrograman & Rekayasa Perangkat Lunak", "mk": [
+      "Dasar Pemrograman", "Struktur Data & Algoritma", "Pemrograman Web",
+      "Rekayasa Perangkat Lunak", "Pemrograman Aplikasi Bergerak",
+      "Proyek Aplikasi Perangkat Bergerak"]},
+    {"slug": "terbenam-iot", "nama": "Sistem Terbenam & IoT", "mk": [
+      "Dasar Elektronika", "Dasar Sistem Terbenam", "Perancangan Sistem Terbenam Mobile",
+      "Perancangan Arsitektur IoT", "Implementasi Sistem IoT"]},
+    {"slug": "riset-profesi", "nama": "Riset & Profesi", "mk": [
+      "Etika dan Profesionalisme", "Metodologi Penelitian", "Seminar Proposal Skripsi", "Skripsi"]},
+    {"slug": "interaksi", "nama": "Interaksi & Visualisasi", "mk": [
+      "Antar Muka & Visualisasi", "Interaksi Manusia & Komputer",
+      "Proyek Interaksi Manusia Komputer"]},
+    {"slug": "mku", "nama": "Mata kuliah umum (MKU)", "mk": [
+      "Pancasila", "Bahasa Indonesia", "Bahasa Inggris", "Kewarganegaraan", "Pendidikan Agama",
+      "Wawasan Pendidikan"]}
+  ]
+}

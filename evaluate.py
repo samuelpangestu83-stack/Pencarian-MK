@@ -31,6 +31,7 @@ ABLATIONS = [
     ("tanpa sinonim", {"use_synonyms": False}),
     ("tanpa koreksi typo", {"use_typo": False}),
     ("tanpa pemisahan MKU", {"split_mku": False}),
+    ("tanpa prioritas dasar", {"use_basic": False}),
 ]
 
 

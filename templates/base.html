@@ -1,16 +1,53 @@
 <!doctype html>
 <html lang="id">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Cari Mata Kuliah STI{% endblock %}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-{% block body %}{% endblock %}
-<footer class="wrap">Kelompok 5, Temu Kembali Informasi. Data: RPS Prodi Sistem dan Teknologi Informasi UNJ dan Pedoman Akademik FT 2024/2025.</footer>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{% block title %}Pencarian Mata kuliah STI{% endblock %}</title>
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='img/logo-unj.png') }}"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Crimson+Pro:wght@500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body class="{% block page %}{% endblock %}">
+    <a class="skip" href="#isi">Langsung ke isi</a>
+    <header class="bar">
+      <div class="bar-in {% block barwidth %}{% endblock %}">
+        <a class="brand" href="{{ url_for('home') }}">
+          <img
+            src="{{ url_for('static', filename='img/logo-unj.png') }}"
+            width="40"
+            height="40"
+            alt=""
+          />
+          <span
+            ><b>Pencarian Mata Kuliah Jurusan STI</b><small>Universitas Negeri Jakarta</small></span
+          >
+        </a>
+        {% block barsearch %}{% endblock %}
+      </div>
+    </header>
+    <main id="isi" tabindex="-1">{% block body %}{% endblock %}</main>
+    <footer class="foot">
+      <p>
+        Tugas Temu Kembali Informasi, Kelompok 5. Data: RPS Prodi Sistem dan
+        Teknologi Informasi UNJ dan Pedoman Akademik FT 2024/2025.
+      </p>
+    </footer>
+  </body>
 </html>

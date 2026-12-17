@@ -279,16 +279,16 @@ T08,test,tfidf,tanpa sinonim,1.0000,0.9864,0.9617,Proyek Interaksi Manusia Kompu
 T08,test,tfidf,tanpa koreksi typo,1.0000,1.0000,0.9683,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
 T08,test,tfidf,tanpa pemisahan MKU,1.0000,1.0000,0.9683,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
 T08,test,tfidf,tanpa prioritas dasar,1.0000,1.0000,0.9683,Proyek Interaksi Manusia Komputer | Antar Muka & Visualisasi | Interaksi Manusia & Komputer | Proyek Aplikasi Perangkat Bergerak | Pemrograman Aplikasi Bergerak
-T09,test,bm25,utama,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
-T09,test,bm25,tanpa sinonim,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T09,test,bm25,utama,0.2000,1.0000,1.0000,Struktur Data & Algoritma
+T09,test,bm25,tanpa sinonim,0.2000,1.0000,1.0000,Struktur Data & Algoritma
 T09,test,bm25,tanpa koreksi typo,0.2000,1.0000,1.0000,Struktur Data & Algoritma
-T09,test,bm25,tanpa pemisahan MKU,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
-T09,test,bm25,tanpa prioritas dasar,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
-T09,test,tfidf,utama,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
-T09,test,tfidf,tanpa sinonim,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T09,test,bm25,tanpa pemisahan MKU,0.2000,1.0000,1.0000,Struktur Data & Algoritma
+T09,test,bm25,tanpa prioritas dasar,0.2000,1.0000,1.0000,Struktur Data & Algoritma
+T09,test,tfidf,utama,0.2000,1.0000,1.0000,Struktur Data & Algoritma
+T09,test,tfidf,tanpa sinonim,0.2000,1.0000,1.0000,Struktur Data & Algoritma
 T09,test,tfidf,tanpa koreksi typo,0.2000,1.0000,1.0000,Struktur Data & Algoritma
-T09,test,tfidf,tanpa pemisahan MKU,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
-T09,test,tfidf,tanpa prioritas dasar,0.2000,1.0000,1.0000,Struktur Data & Algoritma | Arsitektur Komunikasi Data | Infrastruktur Jaringan Komputer
+T09,test,tfidf,tanpa pemisahan MKU,0.2000,1.0000,1.0000,Struktur Data & Algoritma
+T09,test,tfidf,tanpa prioritas dasar,0.2000,1.0000,1.0000,Struktur Data & Algoritma
 T10,test,bm25,utama,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Proyek Aplikasi Perangkat Bergerak
 T10,test,bm25,tanpa sinonim,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Proyek Aplikasi Perangkat Bergerak
 T10,test,bm25,tanpa koreksi typo,0.6000,1.0000,1.0000,Seminar Proposal Skripsi | Metodologi Penelitian | Skripsi | Pembelajaran Mesin | Proyek Aplikasi Perangkat Bergerak

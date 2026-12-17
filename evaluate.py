@@ -148,6 +148,16 @@ def main():
         return (mean(r["P@5"] for r in rows), mean(r["nDCG@5"] for r in rows),
                 mean(r["AP@10"] for r in rows), len({r["query_id"] for r in rows}))
 
+    # Kueri tanpa satu pun MK relevan di lembar: nDCG dan AP tidak terdefinisi (dibagi 0),
+    # jadi tidak ikut dirata-rata. P@5 tetap ikut (bernilai 0).
+    tanpa_rel = sorted({r["query_id"] for r in per_query
+                        if r["varian"] == "utama" and r["nDCG@5"] is None})
+
+    def kolom_kueri(sets):
+        q_all = {r["query_id"] for r in per_query if r["varian"] == "utama" and r["set"] in sets}
+        n_def = len(q_all - set(tanpa_rel))
+        return str(len(q_all)) if n_def == len(q_all) else f"{len(q_all)} (nDCG/MAP: {n_def})"
+
     L = ["# Hasil evaluasi", "",
          f"Kueri dinilai lengkap: {len(judged)} dari {len(queries)}. "
          f"Belum dinilai: {', '.join(unjudged) if unjudged else '-'}.", "",
@@ -158,7 +168,11 @@ def main():
     for label, sets in (("dev", {"dev"}), ("test", {"test"}), ("semua", {"dev", "test"})):
         for m, mn in MODELS.items():
             p, n, ap, cnt = agg(m, "utama", sets)
-            L.append(f"| {label} | {mn} | {cnt} | {fmt(p)} | {fmt(n)} | {fmt(ap)} |")
+            L.append(f"| {label} | {mn} | {kolom_kueri(sets)} | {fmt(p)} | {fmt(n)} | {fmt(ap)} |")
+    if tanpa_rel:
+        L += ["", f"Catatan: {', '.join(tanpa_rel)} tidak punya satu pun MK relevan di lembar "
+              "penilaian, sehingga nDCG@5 dan AP tidak terdefinisi dan kueri itu tidak ikut "
+              "rata-rata nDCG@5 dan MAP. P@5 tetap dihitung dari semua kueri (kueri itu bernilai 0)."]
     L += ["", "## Ablation (semua kueri)", "",
           "| Model | Varian | P@5 | nDCG@5 | MAP |", "|---|---|---|---|---|"]
     for m, mn in MODELS.items():

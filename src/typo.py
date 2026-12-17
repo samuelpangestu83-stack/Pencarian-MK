@@ -5,7 +5,7 @@ Kata kueri yang tidak dikenal dicocokkan ke kata korpus terdekat.
 """
 from Sastrawi.Stemmer.StemmerFactory import StemmerFactory
 
-from config import TYPO_MAX_DIST, TYPO_MIN_LEN
+from config import TYPO_LONG_LEN, TYPO_MAX_DIST, TYPO_MIN_LEN
 from .preprocess import QUERY_STOPWORDS, STOPWORDS, SYNONYMS, _stem, tokenize
 
 # Kamus kata dasar bahasa Indonesia bawaan Sastrawi (~30 ribu kata). Kata yang ada di
@@ -44,10 +44,12 @@ class TypoCorrector:
         # bukan typo.
         if _stem(word) in self.index_terms:
             return None
-        # Kata pendek hanya boleh beda 1 huruf supaya tidak asal ganti.
+        # Kata <= 8 huruf hanya boleh beda 1 huruf. Kalau boleh 2, kata Inggris yang benar
+        # ikut "dikoreksi" ke kata korpus yang mirip ("engineer" -> "engine",
+        # "designer" -> "design", "scraping" -> "scaling").
         # Kata berimbuhan yang kata dasarnya ada di kamus ("pelanggan", "dibeli") hanya
         # boleh beda 1 huruf, supaya tidak "dikoreksi" jadi kata lain ("pelanggaran").
-        max_d = 1 if len(word) <= 5 or _stem(word) in KAMUS else TYPO_MAX_DIST
+        max_d = 1 if len(word) <= TYPO_LONG_LEN or _stem(word) in KAMUS else TYPO_MAX_DIST
         best = None
         for cand, freq in self.vocab.items():
             if cand[0] != word[0] or len(cand) < TYPO_MIN_LEN:

@@ -43,6 +43,13 @@ Sinonim yang ditambah **setelah melihat kueri dev gagal** (perlu disebut di lapo
 - "kontainer", "iaas/paas/saas" -> komputasi awan (Q15, Q16)
 - "insiden", "bukti" -> forensik (Q17, Q18)
 - "usaha", "bisnis" -> technopreneurship (Q19, Q20)
+- "data engineering", "data engineer" -> data raya, processing, basis data, sql, data mining
+  (18 Desember 2026, setelah review penguji). Asal: contoh kueri di dokumen tugas
+  "ingin belajar data engineering", **bukan** kueri dev/test. Sebelumnya "engineering" hanya
+  cocok dengan "rekayasa", sehingga top-3 Rekayasa Perangkat Lunak, IMK, Proyek IMK dan Data
+  Raya & Pemrograman di posisi 4 (BM25). Sesudahnya Basis Data, Data Mining, Data Raya &
+  Pemrograman, Pemrograman Basis Data di posisi 1-4 kedua model. "etl" dan "pipeline" tidak
+  dipakai karena df = 0 di korpus. P@5/nDCG@5/MAP kueri evaluasi tidak berubah.
 
 Sinonim lainnya disusun dari daftar topik umum prodi (AI, ML, web, mobile, IoT, cloud, UI/UX,
 dll.) sebelum kueri test ditulis.
@@ -62,6 +69,16 @@ dll.) sebelum kueri test ditulis.
   "memecahkan" (Q07), "dirilis" -> "dipilih" (Q13), "menyalin" -> "menjamin" (Q17).
   "sampe", "sampai", "maba" ditambahkan ke stopword kueri (T04, L05, L11). Karena ditemukan
   dari kueri dev **dan test**, perubahan ini dicatat terbuka. Sisa: "linked" -> "link" (T09).
+
+- 18 Desember 2026, setelah review penguji: kata <= 8 huruf hanya boleh dikoreksi dengan
+  jarak 1 (`TYPO_LONG_LEN` di `config.py`; sebelumnya batasnya <= 5 huruf). Asal: kueri demo
+  "pengen jadi network engineer" dikoreksi jadi "network engine" ("engine" ada di korpus,
+  jarak 2). Dicek pada daftar istilah Inggris umum: "designer" -> "design", "scraping" ->
+  "scaling", "tableau" -> "table", "editing" -> "edition" ikut hilang. Sisa: "gamer" ->
+  "game" (jarak 1). Efek di kueri evaluasi: hanya T09, "linked" tidak lagi dikoreksi ke
+  "link" (koreksi palsu yang tercatat di atas). P@5/nDCG@5/MAP semua kueri tidak berubah.
+  Konsekuensi: typo jarak 2 pada kata pendek, mis. huruf tertukar "keamnan", tidak lagi
+  dikoreksi.
 
 ## 4. Ranking
 

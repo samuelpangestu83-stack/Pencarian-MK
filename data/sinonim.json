@@ -34,6 +34,8 @@
  "data scientist": ["data science", "analytics", "statistik"],
  "data analyst": ["analytics", "data science", "statistik"],
  "big data": ["data raya", "processing"],
+ "data engineering": ["data raya", "processing", "basis data", "sql", "data mining"],
+ "data engineer": ["data raya", "processing", "basis data", "sql", "data mining"],
  "statistik": ["statistika"],
  "statistika": ["statistik"],
  "visualisasi data": ["visualisasi", "grafik", "infografis"],

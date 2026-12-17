@@ -114,6 +114,12 @@ Dinilai oleh dua anggota kelompok: 30 kueri, 317 pasang kueri-MK, Cohen's kappa 
 | test (10 kueri) | BM25 | 0,460 | 0,860 | 0,808 |
 | test (10 kueri) | TF-IDF | 0,460 | 0,859 | 0,828 |
 
+nDCG@5 dan MAP set test dihitung dari **9 kueri**, bukan 10. T05 ("embeded system dasar")
+tidak punya satu pun MK relevan di lembar penilaian karena Dasar Sistem Terbenam tidak pernah
+muncul di hasil sistem sehingga tidak masuk pool; nDCG dan AP-nya tidak terdefinisi. P@5
+tetap dari 10 kueri. Bila T05 dihitung 0, nDCG@5 test menjadi 0,774 (BM25) / 0,773 (TF-IDF)
+dan MAP 0,727 / 0,745. Lihat `docs/analisis_kegagalan.md`.
+
 P@5 terlihat rendah karena banyak kueri hanya punya 1-4 MK relevan (batas atas P@5 rata-rata
 0,65 di dev dan 0,60 di test). Sinonim adalah komponen paling berpengaruh: tanpa sinonim
 nDCG@5 BM25 turun ke 0,591. Analisis lengkap dan kueri yang gagal ada di
@@ -127,4 +133,4 @@ dicatat di `docs/catatan_tuning.md`.
 
 Sebagian kode, sinonim, dan dokumentasi disusun dengan bantuan Claude (Anthropic) lalu
 diperiksa dan diuji oleh kelompok. Penilaian relevansi untuk evaluasi dilakukan oleh
-anggota kelompok, bukan oleh AI.
+anggota kelompok.

@@ -17,6 +17,8 @@ TITLE_BOOST = 0.5
 # Koreksi typo: jarak edit maksimum, dan panjang kata minimum yang dikoreksi.
 TYPO_MAX_DIST = 2
 TYPO_MIN_LEN = 4
+# Jarak 2 hanya untuk kata yang lebih panjang dari ini; kata <= 8 huruf maksimal jarak 1.
+TYPO_LONG_LEN = 8
 
 # Blok MKU ditampilkan bila skor MKU teratas >= rasio ini x skor prodi teratas.
 MKU_SHOW_RATIO = 0.5

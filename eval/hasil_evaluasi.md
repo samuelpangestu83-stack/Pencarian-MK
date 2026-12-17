@@ -10,10 +10,12 @@ Relevan = nilai akhir >= 1 (skala 0/1/2). nDCG memakai nilai 0-2 sebagai gain. M
 |---|---|---|---|---|---|
 | dev | BM25 | 20 | 0.470 | 0.850 | 0.751 |
 | dev | TF-IDF | 20 | 0.440 | 0.828 | 0.749 |
-| test | BM25 | 10 | 0.460 | 0.860 | 0.808 |
-| test | TF-IDF | 10 | 0.460 | 0.859 | 0.828 |
-| semua | BM25 | 30 | 0.467 | 0.853 | 0.769 |
-| semua | TF-IDF | 30 | 0.447 | 0.838 | 0.774 |
+| test | BM25 | 10 (nDCG/MAP: 9) | 0.460 | 0.860 | 0.808 |
+| test | TF-IDF | 10 (nDCG/MAP: 9) | 0.460 | 0.859 | 0.828 |
+| semua | BM25 | 30 (nDCG/MAP: 29) | 0.467 | 0.853 | 0.769 |
+| semua | TF-IDF | 30 (nDCG/MAP: 29) | 0.447 | 0.838 | 0.774 |
+
+Catatan: T05 tidak punya satu pun MK relevan di lembar penilaian, sehingga nDCG@5 dan AP tidak terdefinisi dan kueri itu tidak ikut rata-rata nDCG@5 dan MAP. P@5 tetap dihitung dari semua kueri (kueri itu bernilai 0).
 
 ## Ablation (semua kueri)
 

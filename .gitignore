@@ -225,3 +225,7 @@ __marimo__/
 # Proyek
 logs/
 docs/*.pdf
+
+# Instruksi untuk asisten AI (tetap di laptop, tidak ikut repo)
+CLAUDE.md
+PLAN.md

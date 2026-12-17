@@ -103,6 +103,22 @@ docs/                   catatan tuning dan analisis kegagalan
    P@5, nDCG@5, MAP per model dan per set (dev/test), Cohen's kappa, ablation (tanpa
    sinonim, tanpa koreksi typo, tanpa pemisahan MKU, tanpa prioritas dasar).
 
+### Hasil
+
+Dinilai oleh dua anggota kelompok: 30 kueri, 317 pasang kueri-MK, Cohen's kappa 0,623.
+
+| Set | Model | P@5 | nDCG@5 | MAP |
+|---|---|---|---|---|
+| dev (20 kueri) | BM25 | 0,470 | 0,850 | 0,751 |
+| dev (20 kueri) | TF-IDF | 0,440 | 0,828 | 0,749 |
+| test (10 kueri) | BM25 | 0,460 | 0,860 | 0,808 |
+| test (10 kueri) | TF-IDF | 0,460 | 0,859 | 0,828 |
+
+P@5 terlihat rendah karena banyak kueri hanya punya 1-4 MK relevan (batas atas P@5 rata-rata
+0,65 di dev dan 0,60 di test). Sinonim adalah komponen paling berpengaruh: tanpa sinonim
+nDCG@5 BM25 turun ke 0,591. Analisis lengkap dan kueri yang gagal ada di
+`docs/analisis_kegagalan.md`.
+
 Kueri test (T01-T10) ditulis dari mata kuliah yang diambil acak (`eval/sampel_kueri.py`,
 seed 42) dan tidak dipakai untuk menyusun sinonim atau tuning. Perubahan dan alasannya
 dicatat di `docs/catatan_tuning.md`.
